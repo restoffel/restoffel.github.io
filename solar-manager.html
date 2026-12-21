@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solar-Dashboard | restoffel</title>
+    <title>Solar-Manager | restoffel</title>
     
     <!-- Favicon (Standard von Hauptseite) -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
     
     <!-- Open Graph / Social Media Meta Tags (Standard von Hauptseite) -->
-    <meta property="og:title" content="Solar-Dashboard | restoffel">
-    <meta property="og:description" content="Willkommen auf meiner Website - Entdecke Kinderlieder, Sternenfotos und mehr!">
-    <meta property="og:url" content="https://restoffel.github.io/solar-dashboard.html">
+    <meta property="og:title" content="Solar-Manager | restoffel">
+    <meta property="og:description" content="Solar-Manager: Auto mit Sonnenstrom laden, Energiefluss live sehen. Coming Soon.">
+    <meta property="og:url" content="https://restoffel.github.io/solar-manager.html">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
     <meta property="og:image:width" content="1200">
@@ -42,7 +42,14 @@
     <!-- Seiten-spezifische Styles hier einfügen -->
     <style>
         main { padding: 24px 20px 40px; max-width: 1100px; margin: 0 auto; }
-        .intro { color: #ccd; line-height: 1.6; max-width: 760px; margin: 0 auto 18px; text-align: center; }
+        .soon { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px;
+            background: rgba(255,193,77,.15); color: #ffc14d; border: 1px solid rgba(255,193,77,.5);
+            font-weight: 600; letter-spacing: .08em; font-size: .85em; text-transform: uppercase; }
+        .pitch { color: #dde; line-height: 1.6; max-width: 720px; margin: 0 auto 22px; text-align: center; font-size: 1.1em; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 26px; }
+        .feature { background: rgba(255,255,255,.04); border: 1px solid rgba(77,166,255,.25); border-radius: 12px; padding: 14px 16px; }
+        .feature b { display: block; color: #4da6ff; margin-bottom: 4px; }
+        .feature span { color: #bbc; font-size: .93em; line-height: 1.45; }
         .actions { text-align: center; margin: 0 0 18px; }
         .open-btn { display: inline-block; background: #4da6ff; color: #0f0f23; font-weight: 600;
             padding: 10px 18px; border-radius: 10px; text-decoration: none; }
@@ -51,6 +58,7 @@
             box-shadow: 0 0 24px rgba(77,166,255,.15); background: #121715; }
         .frame-wrap iframe { display: block; width: 100%; height: 82vh; min-height: 560px; border: 0; }
         .hint { color: #99a; font-size: .9em; text-align: center; margin-top: 12px; }
+        h2.sec { text-align: center; color: #fff; font-size: 1.3em; margin: 6px 0 14px; }
     </style>
     
     <!-- Seiten-spezifische Meta Tags hier überschreiben (optional) -->
@@ -83,21 +91,30 @@
     <!-- Main Content -->
     <div class="main-content">
         <header>
-            <h1>☀️ Solar-Dashboard</h1>
-            <p class="subtitle">Klickbarer Entwurf für mein Heim-Energie-Dashboard</p>
+            <h1>☀️ Solar-Manager</h1>
+            <p class="subtitle">Das Auto mit eigenem Sonnenstrom laden. Alles im Blick, auf jedem Gerät.</p>
+            <span class="soon">Coming Soon</span><br>
             <a href="index.html" class="back-link">↩ Zurück zur Startseite</a>
         </header>
         
         <main>
-            <p class="intro">Ein Entwurf für das Dashboard, das zu Hause den Energiefluss zeigt:
-                Solar, Hausverbrauch, Netz, Batterie und Laden des Autos, dazu Wetter, Radar,
-                Gas und Zähler. Alle Zahlen sind erfundene Beispieldaten.</p>
-            <p class="actions"><a class="open-btn" href="projekte/solar-dashboard-entwurf.html">Im Vollbild öffnen</a></p>
-            <div class="frame-wrap">
-                <iframe src="projekte/solar-dashboard-entwurf.html" title="Solar-Dashboard Entwurf mit Beispieldaten" loading="lazy"></iframe>
+            <p class="pitch">Ein Heim-Energie-Manager, der Photovoltaik, Batterie und E-Auto zusammenbringt.
+                Möglichst viel Sonnenstrom selbst nutzen, ohne ständig nachzuschauen.</p>
+            <div class="features">
+                <div class="feature"><b>Laden mit Überschuss</b><span>Lädt das E-Auto genau dann, wenn die Sonne mehr liefert als das Haus braucht. Mit Ziel-Akkustand und Uhrzeit.</span></div>
+                <div class="feature"><b>Energiefluss live</b><span>Solar, Haus, Netz, Batterie und Auto in einem Bild. Sekündlich aktualisiert.</span></div>
+                <div class="feature"><b>Prognose & Wetter</b><span>Ertragsprognose aus Wettermodellen, Regenradar und Tagesverlauf.</span></div>
+                <div class="feature"><b>Gas & Zähler</b><span>Füllstand, Reichweite in Tagen und alle Zählerstände an einem Ort.</span></div>
+                <div class="feature"><b>Läuft zu Hause</b><span>Kein Cloud-Zwang. Läuft auf einem alten Rechner, sparsam und robust mit Selbstüberwachung.</span></div>
+                <div class="feature"><b>Austauschbar</b><span>Modular aufgebaut: Wechselrichter, Wallbox, Auto und Datenquellen lassen sich tauschen oder ergänzen.</span></div>
             </div>
-            <p class="hint">Tipp: Reiter antippen oder auf dem Handy nach links und rechts wischen.
-                Oben zwischen Dashboard und Run-Manager umschalten. Die PIN im System-Reiter ist im Entwurf beliebig.</p>
+            <h2 class="sec">Klickbarer Entwurf</h2>
+            <p class="actions"><a class="open-btn" href="projekte/solar-manager-entwurf.html">Im Vollbild öffnen</a></p>
+            <div class="frame-wrap">
+                <iframe src="projekte/solar-manager-entwurf.html" title="Solar-Manager Entwurf mit Beispieldaten" loading="lazy"></iframe>
+            </div>
+            <p class="hint">Alle Zahlen sind Beispieldaten. Reiter antippen oder auf dem Handy wischen,
+                oben zwischen Dashboard und Run-Manager umschalten. Die PIN im System-Reiter ist beliebig.</p>
         </main>
         
         <footer>

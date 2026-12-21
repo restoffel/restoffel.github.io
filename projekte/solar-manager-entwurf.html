@@ -124,7 +124,7 @@ body.run nav.tabs button:not([data-tab="system"]){display:none}
 <body>
 <div class="app">
 <header class="top">
- <div class="brand"><b id="ttl">Dashboard</b><span><span id="clk">Mo 21.12. · 09:38</span> · <span id="portl">Port 8765</span></span></div>
+ <div class="brand"><b id="ttl">Dashboard</b><span><span id="clk">Mo 21.12. · 09:38</span> · <span id="portl">lokal</span></span></div>
  <span class="demo">Beispieldaten</span>
  <span class="pill ok" id="stat"><i class="ti ti-circle-check"></i>Alles läuft</span>
  <div class="seg" role="group" aria-label="Anwendung">
@@ -161,15 +161,15 @@ body.run nav.tabs button:not([data-tab="system"]){display:none}
 <section class="page" id="p-laden">
 <div class="grid ld">
  <div class="card"><h3><i class="ti ti-gauge"></i>Status</h3>
-  <div class="row" style="gap:14px"><svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--soft)" stroke-width="9"/><circle id="stArc" class="ring" cx="50" cy="50" r="42" fill="none" stroke="var(--car)" stroke-width="9" stroke-linecap="round" stroke-dasharray="169 264" transform="rotate(-90 50 50)"/><line id="stTgt" x1="50" y1="3" x2="50" y2="14" stroke="var(--warn)" stroke-width="3" transform="rotate(288 50 50)"/><text id="stSoc" x="50" y="48" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">64 %</text><text id="stSrc" x="50" y="64" text-anchor="middle" font-size="9" fill="var(--mut)">Renault</text></svg>
+  <div class="row" style="gap:14px"><svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--soft)" stroke-width="9"/><circle id="stArc" class="ring" cx="50" cy="50" r="42" fill="none" stroke="var(--car)" stroke-width="9" stroke-linecap="round" stroke-dasharray="169 264" transform="rotate(-90 50 50)"/><line id="stTgt" x1="50" y1="3" x2="50" y2="14" stroke="var(--warn)" stroke-width="3" transform="rotate(288 50 50)"/><text id="stSoc" x="50" y="48" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">64 %</text><text id="stSrc" x="50" y="64" text-anchor="middle" font-size="9" fill="var(--mut)">Auto</text></svg>
   <div><div class="big" id="stPw">0,8 <small>kW</small></div><div class="row" style="margin-top:4px;gap:6px"><span class="pill ok" id="stBadge">solar</span><span class="sm" id="stCar">lädt</span></div></div></div>
   <dl class="kv" id="stKv"></dl><div class="sm" id="stWhy" style="margin-top:6px"></div></div>
  <div class="card"><h3><i class="ti ti-adjustments"></i>Steuerung</h3>
   <div class="seg" id="modeSeg" style="display:flex"><button data-m="auto" aria-pressed="true" style="flex:1;justify-content:center">Auto</button><button data-m="jetzt" aria-pressed="false" style="flex:1;justify-content:center">Jetzt laden</button><button data-m="stopp" aria-pressed="false" style="flex:1;justify-content:center;color:var(--bad)">Stopp</button></div>
   <label class="row sm mt" style="color:var(--ink)"><input type="checkbox" id="cGr" checked> Netzstrom bis Abfahrt erlaubt</label>
   <label class="row sm mt" style="color:var(--ink)" title="Aus: Die Automatik nimmt jeden Eingriff an der Wallbox sofort zurück und meldet ihn. An: Handbetrieb bis zum Abstecken."><input type="checkbox" id="cBx"> Start/Stopp an der Box erlaubt</label>
-  <div class="row mt" style="flex-wrap:wrap"><button class="btn sm2" id="cRen"><i class="ti ti-refresh" id="cRenI"></i>Renault jetzt abfragen</button><button class="btn sm2" id="cSoc">Akku-% setzen …</button></div>
-  <div class="row mt" id="socRow" style="display:none"><input type="number" id="socIn" min="0" max="100" style="width:80px" aria-label="Akku Prozent"> %<button class="btn sm2 pri" id="socOk">Setzen</button><span class="sm">Nur als Notlösung, Renault ist die Wahrheit.</span></div>
+  <div class="row mt" style="flex-wrap:wrap"><button class="btn sm2" id="cRen"><i class="ti ti-refresh" id="cRenI"></i>Auto jetzt abfragen</button><button class="btn sm2" id="cSoc">Akku-% setzen …</button></div>
+  <div class="row mt" id="socRow" style="display:none"><input type="number" id="socIn" min="0" max="100" style="width:80px" aria-label="Akku Prozent"> %<button class="btn sm2 pri" id="socOk">Setzen</button><span class="sm">Nur als Notlösung, der Wert vom Hersteller zählt.</span></div>
   <p class="sm" id="modeTxt" style="margin:8px 0 0"></p></div>
  <div class="card full"><h3><i class="ti ti-calendar-week"></i>Wochenplan</h3>
   <div class="chips" id="wkDays"></div>
@@ -179,7 +179,7 @@ body.run nav.tabs button:not([data-tab="system"]){display:none}
  <div class="card full"><div class="row sp"><h3 style="margin:0"><i class="ti ti-chart-line"></i>Diagramm</h3><div class="chips" id="chR"></div></div><svg class="chart mt" id="chC" viewBox="0 0 340 150"></svg><div class="chips" style="gap:12px"><span class="sm"><span class="dot" style="background:var(--car)"></span> Leistung</span><span class="sm"><span class="dot" style="background:var(--warn)"></span> SoC</span></div></div>
  <div class="card"><h3><i class="ti ti-battery-charging"></i>Energie je Sitzung</h3><svg class="chart" id="enC" viewBox="0 0 170 130"></svg><div class="chips" style="gap:10px"><span class="sm"><span class="dot" style="background:var(--pv)"></span> Solar</span><span class="sm"><span class="dot" style="background:var(--grid)"></span> Netz</span><span class="sm"><span class="dot" style="background:var(--mut)"></span> Manuell</span></div></div>
  <div class="card"><h3><i class="ti ti-list"></i>Ereignisse</h3><div class="scroll"><table id="evT"></table></div></div>
- <div class="card full"><h3><i class="ti ti-help-circle"></i>So funktioniert’s</h3><div class="sm" style="color:var(--ink)"><p style="margin-top:0"><b>Auto (Planung):</b> Normalbetrieb. Lädt mit Solar-Überschuss. Reicht die Sonne bis zur Abfahrt nicht (und Netzstrom ist erlaubt), wird rechtzeitig mit Netzstrom bis zum Ziel aufgefüllt. <b>Jetzt laden:</b> sofort mit voller Leistung bis zum Ziel. <b>Stopp:</b> es wird nicht geladen.</p><p><b>Akkustand:</b> Die Wahrheit ist immer der neueste Wert von Renault (alle 5 Minuten abgefragt). Dazwischen wird mit der geladenen Energie weitergerechnet.</p><p><b>Wochenplan:</b> je Tag Laden ja oder nein, Abfahrt, Ziel, Modus (aus, Solar, Solar+Netz). Oben Tage wählen und auf alle gleichzeitig anwenden. HO = Homeoffice: Auto bleibt da, nur Solar.</p><p style="margin-bottom:0"><b>Start/Stopp an der Box:</b> Aus: Die Automatik nimmt jeden Eingriff sofort zurück. An: Dein Eingriff gilt bis zum Abstecken.</p></div></div>
+ <div class="card full"><h3><i class="ti ti-help-circle"></i>So funktioniert’s</h3><div class="sm" style="color:var(--ink)"><p style="margin-top:0"><b>Auto (Planung):</b> Normalbetrieb. Lädt mit Solar-Überschuss. Reicht die Sonne bis zur Abfahrt nicht (und Netzstrom ist erlaubt), wird rechtzeitig mit Netzstrom bis zum Ziel aufgefüllt. <b>Jetzt laden:</b> sofort mit voller Leistung bis zum Ziel. <b>Stopp:</b> es wird nicht geladen.</p><p><b>Akkustand:</b> Die Wahrheit ist immer der neueste Wert vom Hersteller (alle 5 Minuten abgefragt). Dazwischen wird mit der geladenen Energie weitergerechnet.</p><p><b>Wochenplan:</b> je Tag Laden ja oder nein, Abfahrt, Ziel, Modus (aus, Solar, Solar+Netz). Oben Tage wählen und auf alle gleichzeitig anwenden. HO = Homeoffice: Auto bleibt da, nur Solar.</p><p style="margin-bottom:0"><b>Start/Stopp an der Box:</b> Aus: Die Automatik nimmt jeden Eingriff sofort zurück. An: Dein Eingriff gilt bis zum Abstecken.</p></div></div>
 </div></section>
 
 <section class="page" id="p-solar">
@@ -214,11 +214,11 @@ body.run nav.tabs button:not([data-tab="system"]){display:none}
 <div class="card full"><div class="scroll"><table id="zT"></table></div></div></div></section>
 
 <section class="page" id="p-auto">
-<div class="grid"><div class="card full"><div class="row sp"><h3 style="margin:0"><i class="ti ti-car"></i>Renault: alle Daten</h3><button class="btn sm2" id="aRef"><i class="ti ti-refresh" id="aRefI"></i>Jetzt abfragen</button></div>
+<div class="grid"><div class="card full"><div class="row sp"><h3 style="margin:0"><i class="ti ti-car"></i>Auto: alle Daten</h3><button class="btn sm2" id="aRef"><i class="ti ti-refresh" id="aRefI"></i>Jetzt abfragen</button></div>
 <div class="big mt"><span id="aSoc">64 %</span> <small>Akku, Reichweite ca. <span id="aKm">205</span> km</small></div><div class="sm" id="aUpd">Messzeit 09:35 · letzte Abfrage gerade eben</div>
 <dl class="kv mt" id="aKv"></dl>
 <div class="mt" id="aRaw"></div><span id="aRing" style="display:none"></span></div>
-<div class="card full"><h3><i class="ti ti-history"></i>Renault-Abfragen (Verlauf)</h3><div class="scroll"><table id="aHist"></table></div><div class="sm mt">Dieselben Daten stehen in Laden/log/renault_*.tsv.</div></div></div></section>
+<div class="card full"><h3><i class="ti ti-history"></i>Auto-Abfragen (Verlauf)</h3><div class="scroll"><table id="aHist"></table></div><div class="sm mt">Dieselben Daten stehen in Laden/log/renault_*.tsv.</div></div></div></section>
 
 <section class="page" id="p-system"><div id="sysBody"></div></section>
 </main></div></div>
@@ -247,7 +247,7 @@ function go(t){
 function setApp(a){
  S.app=a;document.body.classList.toggle('run',a==='run');
  $('#appDash').setAttribute('aria-pressed',a==='dash');$('#appRun').setAttribute('aria-pressed',a==='run');
- $('#ttl').textContent=a==='run'?'Run-Manager':'Dashboard';$('#portl').textContent=a==='run'?'Port 8766':'Port 8765';
+ $('#ttl').textContent=a==='run'?'Run-Manager':'Dashboard';$('#portl').textContent=a==='run'?'lokal':'lokal';
  go(a==='run'?'system':(S.tab==='system'&&false?'uebersicht':S.tab));
 }
 $('#appDash').onclick=function(){setApp('dash');go('uebersicht')};
@@ -367,7 +367,7 @@ var MODES={auto:'Normalbetrieb: Solar-Überschuss, bei Bedarf Netzstrom bis zur 
 $$('#modeSeg button').forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;$$('#modeSeg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#modeTxt').textContent=MODES[S.mode];plan();sim();toast({auto:'Auto (Planung)',jetzt:'Jetzt laden',stopp:'Stopp'}[S.mode])}});
 $('#modeTxt').textContent=MODES.auto;
 $('#cGr').onchange=function(){S.grid_ok=this.checked;plan()};$('#cBx').onchange=function(){toast(this.checked?'Handbetrieb an der Box erlaubt':'Eingriffe an der Box werden zurückgenommen')};
-$('#cRen').onclick=function(){var i=$('#cRenI');i.classList.add('spin');setTimeout(function(){i.classList.remove('spin');toast('Renault: '+Math.round(S.soc)+' %')},1200)};
+$('#cRen').onclick=function(){var i=$('#cRenI');i.classList.add('spin');setTimeout(function(){i.classList.remove('spin');toast('Auto: '+Math.round(S.soc)+' %')},1200)};
 $('#cSoc').onclick=function(){var r=$('#socRow');r.style.display=r.style.display==='none'?'flex':'none'};
 $('#socOk').onclick=function(){var v=parseFloat($('#socIn').value);if(isNaN(v))return;S.soc=clamp(v,0,100);$('#socRow').style.display='none';toast('Akku auf '+v+' % gesetzt');paint()};
 function wkRender(){
@@ -401,7 +401,7 @@ function paintSt(){
  var soc=Math.round(S.soc);$('#stSoc').textContent=soc+' %';$('#stArc').setAttribute('stroke-dasharray',(S.soc*2.64)+' 264');$('#stTgt').setAttribute('transform','rotate('+(3.6*S.ziel)+' 50 50)');
  $('#stPw').innerHTML=f1(S.car)+' <small>kW</small>';var src=S.mode==='jetzt'?'manuell':(S.mode==='stopp'?'aus':(S.grid>.05&&S.car>.05?'netz':(S.car>.05?'solar':'bereit')));$('#stBadge').textContent=src;$('#stBadge').className='pill '+(src==='netz'?'warn':(src==='aus'?'bad':(src==='bereit'?'':'ok')));
  $('#stCar').textContent=S.car>.05?'lädt':'steckt, wartet';
- var rows=[['Ziel',S.ziel+' %'],['Überschuss',f1(Math.max(0,S.pv-S.house))+' kW'],['Nächste Abfahrt','Di '+S.ab],['Bedarf',f1(Math.max(0,(S.ziel-S.soc)/100*52))+' kWh'],['Netzstart ab',WEEK[1].mode==='solar_grid'?'Di 03:00':'–'],['Box-Eingriff','09:12 · Automatik hat übernommen'],['Renault',soc+' % · 09:35'],['Reichweite',Math.round(S.soc*3.2)+' km']];
+ var rows=[['Ziel',S.ziel+' %'],['Überschuss',f1(Math.max(0,S.pv-S.house))+' kW'],['Nächste Abfahrt','Di '+S.ab],['Bedarf',f1(Math.max(0,(S.ziel-S.soc)/100*52))+' kWh'],['Netzstart ab',WEEK[1].mode==='solar_grid'?'Di 03:00':'–'],['Box-Eingriff','09:12 · Automatik hat übernommen'],['Hersteller',soc+' % · 09:35'],['Reichweite',Math.round(S.soc*3.2)+' km']];
  $('#stKv').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
  $('#stWhy').textContent=S.mode==='stopp'?'Stopp: kein Laden.':(S.car>.05?'Solar-Überschuss reicht zum Laden.':'Überschuss unter der Startschwelle.');
 }
@@ -420,10 +420,10 @@ function energyChart(){
  s+='<text x="6" y="126" class="t11">älteste</text><text x="166" y="126" text-anchor="end" class="t11">neueste</text>';$('#enC').innerHTML=s;
 }
 function laden(){wkRender();plan();chartLaden();energyChart();
- var ev=[['09:12','Box-Eingriff zurückgenommen'],['08:41','Laden gestartet (Solar)'],['08:40','Renault 61 %'],['07:05','Abgesteckt'],['Gestern 18:20','Angesteckt'],['Gestern 17:55','Ziel 80 % erreicht']];
+ var ev=[['09:12','Box-Eingriff zurückgenommen'],['08:41','Laden gestartet (Solar)'],['08:40','Auto 61 %'],['07:05','Abgesteckt'],['Gestern 18:20','Angesteckt'],['Gestern 17:55','Ziel 80 % erreicht']];
  $('#evT').innerHTML=ev.map(function(r){return '<tr><td class="sm" style="white-space:nowrap">'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
  var raw={'battery-status':'{\n  "batteryLevel": 64,\n  "batteryAutonomy": 205,\n  "plugStatus": 1,\n  "chargingStatus": 1.0,\n  "timestamp": "2026-12-21T08:35:11Z"\n}','cockpit':'{\n  "totalMileage": 18432.7\n}','hvac-status':'{\n  "externalTemperature": 3.5,\n  "hvacStatus": "off"\n}'};
- $('#aRaw').innerHTML=Object.keys(raw).map(function(k){return '<details><summary>Rohantwort: '+k+'</summary><pre>'+raw[k]+'</pre></details>'}).join('')+'<div class="sm mt">Beispieldaten, die echten Rohantworten kommen von der Renault-API.</div>';
+ $('#aRaw').innerHTML=Object.keys(raw).map(function(k){return '<details><summary>Rohantwort: '+k+'</summary><pre>'+raw[k]+'</pre></details>'}).join('')+'<div class="sm mt">Beispieldaten, die echten Rohantworten kommen von der Hersteller-API.</div>';
  $('#aKv').innerHTML=[['Akku','64 %'],['Messzeit','09:35'],['Reichweite','205 km'],['Stecker','eingesteckt'],['Ladestatus','lädt'],['Kilometerstand','18 432,7 km'],['Außentemperatur','3,5 °C']].map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
  $('#aHist').innerHTML='<tr><th>Zeit</th><th>Akku</th><th>Ergebnis</th></tr>'+[['09:35','64 %','ok'],['09:30','63 %','ok'],['09:25','62 %','ok'],['09:20','61 %','ok'],['09:15','–','Zeitüberschreitung']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
 }
@@ -527,7 +527,7 @@ function sysDeploy(){
  $('#depGo').onclick=function(){if(depBusy)return;depBusy=true;var st=['git pull','Agent und Run-Manager auffrischen','pip install -r requirements.txt','Dienste neu starten'],lg=['Already up to date.','Agent aktualisiert (deploy_agent.py)','Run-Manager Kopie aktualisiert','requirements.txt nicht vorhanden, übersprungen','Dienste neu gestartet: 6 von 6'],ul=$('#depSt'),log=$('#depLog');ul.innerHTML=st.map(function(s){return '<li><i class="ti ti-circle"></i>'+s+'</li>'}).join('');log.textContent='';var i=0;
   (function next(){var lis=$$('li',ul);if(i>0){lis[i-1].className='done';lis[i-1].firstChild.className='ti ti-circle-check'}if(i>=st.length){log.textContent+='\nFertig, Exit-Code 0.';$('#depGo').textContent='Erneut starten';depBusy=false;toast('Deploy erfolgreich');return}lis[i].className='run';lis[i].firstChild.className='ti ti-loader-2 spin';log.textContent+='> '+st[i]+'\n'+lg[i]+'\n';log.scrollTop=1e5;i++;setTimeout(next,900)})()};
 }
-var TPL={laden:['Planer: Überschuss %w W','Wallbox: 3,7 kW, Strom stabil','Renault SoC 64 %','UDP: Überschuss empfangen'],solar:['WR-Abfrage ok','Prognose aktualisiert','Ertrag heute 6,3 kWh'],radar:['RV-Daten geladen','Bild gerendert in 1,8 s'],gas:['Gasprognose berechnet'],emu:['Zähler-Paket gesendet (3/s)','UDP an 127.0.0.1:47800'],dl:['Download ICON gestartet','Zeitüberschreitung bei opendata.dwd.de','Neuer Versuch in 30 s']};
+var TPL={laden:['Planer: Überschuss %w W','Wallbox: 3,7 kW, Strom stabil','Auto SoC 64 %','UDP: Überschuss empfangen'],solar:['WR-Abfrage ok','Prognose aktualisiert','Ertrag heute 6,3 kWh'],radar:['RV-Daten geladen','Bild gerendert in 1,8 s'],gas:['Gasprognose berechnet'],emu:['Zähler-Paket gesendet (3/s)','UDP lokal'],dl:['Download ICON gestartet','Zeitüberschreitung bei opendata.dwd.de','Neuer Versuch in 30 s']};
 function logTick(){if(logPause)return;var t=TPL[logSvc],l=t[Math.floor(Math.random()*t.length)].replace('%w',Math.round(S.pv*1000-600)),d=new Date(),ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2),cls=/Zeitüber/.test(l)?'e':(/Neuer/.test(l)?'w':'');logLines.push('<span class="d">'+ts+'</span> <span class="'+cls+'">'+l+'</span>');if(logLines.length>200)logLines.shift();var g=$('#cLog');if(g){g.innerHTML=logLines.join('\n');g.scrollTop=1e5}}
 function sysKonsole(){
  var w=$('#sysIn');w.innerHTML='<div class="card"><div class="row sp" style="flex-wrap:wrap;margin-bottom:8px"><select id="lgS" aria-label="Dienst">'+SV.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===logSvc?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select><div class="row"><button class="btn sm2" id="lgP"><i class="ti ti-player-pause"></i>Pause</button><button class="btn sm2" id="lgC">Leeren</button></div></div><div class="log" id="cLog">'+logLines.join('\n')+'</div></div>';
@@ -539,7 +539,7 @@ function sysKonsole(){
 }
 function sysBericht(){
  var w=$('#sysIn'),fn='System-Bericht_2026-12-21_0938.txt';
- w.innerHTML='<div class="card"><h3><i class="ti ti-file-text"></i>Bericht für den Chat</h3><p class="sm" style="margin-top:0">Eine Textdatei mit Rechner, Diensten, Deploy-Stand, allen Konsolenausgaben und Selbstschutz. Passwörter und Tokens werden geschwärzt.</p><div class="row" style="flex-wrap:wrap"><button class="btn pri" id="bDl"><i class="ti ti-download"></i>Bericht herunterladen</button><button class="btn" id="bCp"><i class="ti ti-copy"></i>Kopieren</button><select id="bN" aria-label="Zeilen"><option>200 Zeilen</option><option selected>500 Zeilen</option><option>2000 Zeilen</option></select></div><div class="log mt" style="height:150px">== SYSTEM-BERICHT 21.12.2026 09:38 ==\nHost: Laptop, Windows 8, Python 3.8.10\nFreier Speicher: 41 GB\n\n== DIENSTE ==\nladen  läuft\nsolar  läuft\n...\n== SELBSTSCHUTZ ==\ndl: 5 Abstürze in 10 min\n\nToken: ***\n</div></div>';
+ w.innerHTML='<div class="card"><h3><i class="ti ti-file-text"></i>Bericht für den Chat</h3><p class="sm" style="margin-top:0">Eine Textdatei mit Rechner, Diensten, Deploy-Stand, allen Konsolenausgaben und Selbstschutz. Passwörter und Tokens werden geschwärzt.</p><div class="row" style="flex-wrap:wrap"><button class="btn pri" id="bDl"><i class="ti ti-download"></i>Bericht herunterladen</button><button class="btn" id="bCp"><i class="ti ti-copy"></i>Kopieren</button><select id="bN" aria-label="Zeilen"><option>200 Zeilen</option><option selected>500 Zeilen</option><option>2000 Zeilen</option></select></div><div class="log mt" style="height:150px">== SYSTEM-BERICHT 21.12.2026 09:38 ==\nHost: Heimrechner\nFreier Speicher: ausreichend\n\n== DIENSTE ==\nladen  läuft\nsolar  läuft\n...\n== SELBSTSCHUTZ ==\ndl: 5 Abstürze in 10 min\n\nToken: ***\n</div></div>';
  $('#bDl').onclick=function(){toast('Bericht gespeichert: '+fn)};$('#bCp').onclick=function(){toast('Bericht kopiert, jetzt im Chat einfügen')};
 }
 

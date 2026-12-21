@@ -6,7 +6,7 @@ const pages = [
     { name: "Kinderlieder-Videos", url: "kinderlieder.html" },
     { name: "Sternenfotos", url: "sternenfotos.html" },
     { name: "Dokumente", url: "dokumente.html" },
-    { name: "Solar-Dashboard", url: "solar-dashboard.html" },
+    { name: "Solar-Manager (Coming Soon)", url: "solar-manager.html" },
     { name: "Feedback", url: "feedback.html" },
     { name: "Hinweise", url: "hinweise.html" }
 ];
