@@ -456,7 +456,7 @@ function showErr(msg){
   if (!b){ b = document.createElement('div'); b.id = 'errbar'; b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a1f1f;color:#fff;font:12px/1.3 monospace;padding:6px 8px;max-height:30vh;overflow:auto;white-space:pre-wrap'; b.onclick = () => b.remove(); document.body.appendChild(b); }
   b.textContent += (b.textContent ? '\n' : '') + msg;
 }
-window.addEventListener('error', e => showErr('Fehler: ' + e.message + (e.filename ? ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : '')));
+window.addEventListener('error', e => /ResizeObserver loop/.test(e.message || '') ? null : showErr('Fehler: ' + e.message + (e.filename ? ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : '')));
 window.addEventListener('unhandledrejection', e => showErr('Fehler: ' + (e.reason && e.reason.message || e.reason)));
 function diagGrid(){
   setTimeout(() => {
