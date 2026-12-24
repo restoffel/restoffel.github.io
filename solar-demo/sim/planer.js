@@ -47,10 +47,10 @@
     return out;
   }
   function verbrauchProTag(sitz, nowS) {
-    const paare = []; for (let i = 0; i + 1 < sitz.length; i++) { const a = sitz[i], b = sitz[i + 1]; if (a[1] === null || a[3] === null || b[2] === null) continue; const t = (b[0] - a[1]) / 86400, d = a[3] - b[2]; if (t < .2 || d < 0 || d > 100) continue; paare.push([b[0], d, t]); }
-    const mittel = f => { const q = paare.filter(p => p[0] >= nowS - f * 86400), t = q.reduce((x, p) => x + p[2], 0); return t > 0 ? q.reduce((x, p) => x + p[1], 0) / t : null; };
+    const paare = []; for (let i = 0; i + 1 < sitz.length; i++) { const a = sitz[i], b = sitz[i + 1]; if (a[1] === null || a[3] === null || b[2] === null || b[0] <= a[1]) continue; const d = a[3] - b[2]; if (d < 2 || d > 100) continue; paare.push([b[0], d, (b[0] - a[1]) / 86400]); }
+    const mittel = f => { const q = paare.filter(p => p[0] >= nowS - f * 86400), t = new Set(q.filter(p => p[2] < 1).map(p => new Date(p[0] * 1000).toDateString())).size + q.reduce((x, p) => x + (p[2] >= 1 ? p[2] : 0), 0); return t > 0 ? q.reduce((x, p) => x + p[1], 0) / t : null; };
     const lang = mittel(28), kurz = mittel(7), w = [lang, kurz].filter(x => x !== null), out = { lang, kurz, wert: w.length ? Math.max.apply(null, w) : null, n: paare.length, zeilen: [] }, f = v => v === null ? '?' : k1(v) + ' %';
-    out.zeilen.push(w.length ? 'Verbrauch aus ' + paare.length + ' Zwischenfahrten: ' + f(lang) + ' je Tag (28 Tage), ' + f(kurz) + ' je Tag (7 Tage); angesetzt wird das Größere: ' + k1(out.wert) + ' % je Tag.' : 'Verbrauch: noch keine Ladesitzungen mit Anfangs- und End-SoC - keine Hochrechnung.'); return out;
+    out.zeilen.push(w.length ? 'Verbrauch aus ' + paare.length + ' Zwischenfahrten: ' + f(lang) + ' je Fahrtag (28 Tage), ' + f(kurz) + ' je Fahrtag (7 Tage); angesetzt wird das Größere: ' + k1(out.wert) + ' % je Fahrtag.' : 'Verbrauch: noch keine Ladesitzungen mit Anfangs- und End-SoC - keine Hochrechnung.'); return out;
   }
   function abendbilanz(now, soc, s, v) {
     const out = { urteil: 'unbekannt', bedarf_wh: null, zeilen: [] }, z = out.zeilen, R = 20; if (soc === null || v === null) { z.push('Abendbilanz: Ladestand oder Verbrauch unbekannt.'); return out; }

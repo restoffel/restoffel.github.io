@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, cssv, esc } from '../lib.js?v=9e712aa5';
+import { api, makeChart, baseOption, deepMerge, cssv, esc } from '../lib.js?v=ed9e9bcc';
 
 // ---- Bilanz als Kacheln: dieselben Zahlen wie der Text (Rechenweg bleibt darunter aufklappbar)
 const CSS = `.bk{display:flex;flex-direction:column;gap:6px;padding:6px 8px 2px;font-size:12.5px;line-height:1.35}
@@ -52,7 +52,7 @@ function kacheln(b){
   const au = a.urteil === 'reicht' ? ['reicht ohne Laden', 'ok'] : a.urteil === 'nachladen' ? ['heute Abend nachladen', 'warn'] : ['unbekannt', 'mu'];
   q += `<span class="chip ${au[1]}">${au[0]}</span></div>`;
   if (v && v.wert != null)
-    q += `<div class="facts" style="margin:0 0 2px"><span>Ø <b>${nf(v.lang)} %</b>/Tag (28 Tage)</span><span><b>${nf(v.kurz)} %</b>/Tag (7 Tage)</span><span>angesetzt <b>${nf(v.wert)} %</b>/Tag</span><span class="mu">aus ${v.n} Zwischenfahrten</span></div>`;
+    q += `<div class="facts" style="margin:0 0 2px"><span>Ø <b>${nf(v.lang)} %</b>/Fahrtag (28 Tage)</span><span><b>${nf(v.kurz)} %</b>/Fahrtag (7 Tage)</span><span>angesetzt <b>${nf(v.wert)} %</b>/Fahrtag</span><span class="mu">aus ${v.n} Zwischenfahrten</span></div>`;
   else q += '<div class="mu">Noch keine Ladesitzungen mit Anfangs- und End-SoC – keine Hochrechnung.</div>';
   if (a.noetig_pct != null){
     q += `<div class="gauge"><b style="width:${Math.max(0, Math.min(100, a.soc))}%"></b><u style="left:${Math.max(0, Math.min(100, a.noetig_pct))}%" data-l="nötig ${nf(a.noetig_pct, 0)} %"></u></div>`;

@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, esc, num, cssv, toast } from '../lib.js?v=9e712aa5';
+import { api, makeChart, baseOption, deepMerge, noData, esc, num, cssv, toast } from '../lib.js?v=ed9e9bcc';
 
 const PER = { hour: 'Std', day: 'Tag', week: 'Woche', month: 'Monat', year: 'Jahr', all: 'Gesamt' };      // Gesamt = alle Monate (bis 400), mit Summen in der Zeile darunter
 const DEF_N = { hour: 48, day: 30, week: 26, month: 12, year: 5, all: 400 };

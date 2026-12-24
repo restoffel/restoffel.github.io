@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, noData, cssv } from '../lib.js?v=9e712aa5';
+import { api, makeChart, baseOption, noData, cssv } from '../lib.js?v=ed9e9bcc';
 
 // Regenradar (DWD RV, Analyse + 2 h Vorhersage) auf einer zoom- und verschiebbaren Canvas-Karte.
 // Bilder und Metadaten legt das Radar-Fenster (DWD/DWD_rv_qt.py) ab; Server: /api/radar, /api/radar/geo, /api/radar/img/<name>.

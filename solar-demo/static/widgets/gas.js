@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, cssv } from '../lib.js?v=9e712aa5';
+import { api, makeChart, baseOption, deepMerge, noData, cssv } from '../lib.js?v=ed9e9bcc';
 
 // Gas-Plots wie im Qt-Fenster (Daten: /api/gas = Gasverbrauch_Visu_Proc.compute_view_data). view: 'gas' | 'bet'
 const ORANGE = '#ff9a1f', GREEN = '#2bb673', BLUE = '#2f6fed', GREY = '#8b98a8', BROWN = '#a0643c';

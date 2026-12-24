@@ -1,4 +1,4 @@
-import { num, kw, dayhhmm, esc, hhmm } from '../lib.js?v=9e712aa5';
+import { num, kw, dayhhmm, esc, hhmm } from '../lib.js?v=ed9e9bcc';
 
 export default {
   id: 'status', title: 'Status', description: 'Ladezustand, Leistung, Quelle, Abfahrt', w: 4, h: 4, defaults: { show_renault: true },

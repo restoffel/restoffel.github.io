@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, nf, esc, toast, cssv } from '../lib.js?v=9e712aa5';
+import { api, makeChart, baseOption, deepMerge, noData, nf, esc, toast, cssv } from '../lib.js?v=ed9e9bcc';
 
 // Zähler-Reiter: Strom, Gas, Wasser. Daten und Rechnung: /api/zaehler/<art> (Zaehler/zaehler_calc.py, CSV statt Excel).
 const KINDS = [['strom', 'Strom'], ['gas', 'Gas'], ['wasser', 'Wasser']];

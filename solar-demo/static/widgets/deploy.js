@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js?v=9e712aa5';
-import { sysShell, sysCall, fmtDur, showReportDialog } from '../syslib.js?v=9e712aa5';
+import { api, esc, toast } from '../lib.js?v=ed9e9bcc';
+import { sysShell, sysCall, fmtDur, showReportDialog } from '../syslib.js?v=ed9e9bcc';
 
 const ST = { ok: ['ok', 'erfolgreich'], failed: ['bad', 'fehlgeschlagen'], running: ['warn', 'läuft …'] };
 
