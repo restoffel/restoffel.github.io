@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Technische Prüfung</title><h1>Technische Prüfung der Wetterquellen</h1><pre id="o">läuft …
+</pre><img id="a" width="600"><img id="b" width="600">
+<script>
+const o=document.getElementById('o'),say=t=>o.textContent+=t+'\n';
+async function sat(area,type,el){try{const t=performance.now(),r=await fetch(`https://api.met.no/weatherapi/geosatellite/1.4/?area=${area}&type=${type}`);
+ const b=await r.blob(),bm=await createImageBitmap(b);const h=['last-modified','expires','content-type','content-length'].map(k=>k+'='+r.headers.get(k)).join(' ');
+ say(`MET ${area}/${type}: ${r.status} ${bm.width}x${bm.height} ${b.size} Bytes ${Math.round(performance.now()-t)} ms ${h}`);if(el)el.src=URL.createObjectURL(b);}catch(e){say(`MET ${area}/${type}: FEHLER ${e}`)}}
+async function rad(){try{const t=performance.now(),r=await fetch('https://api.brightsky.dev/radar?format=compressed');const j=await r.json();
+ say(`BrightSky: ${r.status} Bilder ${j.radar.length} ${Math.round(performance.now()-t)} ms geometry=${JSON.stringify(j.geometry)} schluessel=${Object.keys(j)} erstes=${j.radar[0].timestamp} letztes=${j.radar[j.radar.length-1].timestamp} quelle=${j.radar[0].source}`);
+ const s=atob(j.radar[0].precipitation_5),u=Uint8Array.from(s,c=>c.charCodeAt(0));const ab=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+ const d=new Uint16Array(ab);let m=0,n=0;for(const v of d){if(v>m)m=v;if(v)n++}say(`entpackt ${ab.byteLength} Werte ${d.length} max ${m} regen ${n} JSON-Text ${JSON.stringify(j).length}`)}catch(e){say('BrightSky: FEHLER '+e)}}
+async function om(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.32&longitude=9.5&hourly=temperature_2m,direct_normal_irradiance&forecast_days=2');const j=await r.json();say(`Open-Meteo: ${r.status} Stunden ${j.hourly.time.length}`)}catch(e){say('Open-Meteo: FEHLER '+e)}}
+(async()=>{await sat('europe','infrared',a);await sat('europe','visible');await sat('global','infrared',b);await sat('global','visible');await rad();await om();say('FERTIG')})();
+</script>
