@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weltwetterkarte | restoffel</title>
+    
+    <!-- Favicon (Standard von Hauptseite) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Open Graph / Social Media Meta Tags (Standard von Hauptseite) -->
+    <meta property="og:title" content="Weltwetterkarte | restoffel">
+    <meta property="og:description" content="Aktuelle Weltwetterkarte: Satellitenbild der ganzen Erde und Regenradar für Deutschland, live im Browser berechnet.">
+    <meta property="og:url" content="https://restoffel.github.io/weltwetter.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="restoffel - Weltraumbild mit Erde">
+    
+    <!-- Twitter Card (Standard von Hauptseite) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Weltwetterkarte | restoffel">
+    <meta name="twitter:description" content="Aktuelle Weltwetterkarte: Satellitenbild der ganzen Erde und Regenradar für Deutschland, live im Browser berechnet.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    <meta name="twitter:image:alt" content="restoffel - Weltraumbild mit Erde">
+    
+    <meta name="description" content="Aktuelle Weltwetterkarte: Satellitenbild der ganzen Erde und Regenradar für Deutschland, live im Browser berechnet.">
+    
+    <!-- Theme Color (Standard) -->
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Apple Touch Icon (Standard) -->
+    <link rel="apple-touch-icon" href="favicon.svg">
+    
+    <!-- Web App Manifest (Standard) -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Standard Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    
+    <style>
+        .main-content { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 480px; }
+        header { padding: 14px 110px 12px 70px; }
+        header h1 { font-size: 1.35em; }
+        header .subtitle { font-size: .9em; margin-top: 4px; line-height: 1.35; }
+        main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        #karte { position: relative; flex: 1; min-height: 240px; background: #05060d; overflow: hidden; }
+        #karte canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+        #karte canvas:active { cursor: grabbing; }
+        .leiste { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: rgba(0, 0, 0, .7); border-top: 1px solid #333; font-size: 14px; }
+        .leiste button { min-height: 40px; min-width: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(77, 166, 255, .45); background: rgba(77, 166, 255, .1); color: #fff; font: inherit; cursor: pointer; }
+        .leiste button.an { background: #4da6ff; color: #0f0f23; font-weight: 600; }
+        .leiste button:focus-visible, .leiste input:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+        .leiste label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: #dde; cursor: pointer; }
+        .leiste input[type=checkbox] { width: 18px; height: 18px; accent-color: #4da6ff; }
+        .zeit { flex: 1 1 260px; display: flex; gap: 10px; align-items: center; }
+        .zeit input { flex: 1; min-width: 90px; min-height: 32px; accent-color: #4da6ff; }
+        #uhr { min-width: 118px; font-variant-numeric: tabular-nums; line-height: 1.25; }
+        #uhr small { display: block; color: #9ab; }
+        #stand { position: absolute; left: 10px; top: 8px; right: 64px; color: #dfe8f5; font-size: 12.5px; line-height: 1.45; text-shadow: 0 0 4px #000, 0 0 2px #000; pointer-events: none; }
+        #stand .fehl { color: #ffc14d; }
+        footer { margin-top: 0; padding: 8px 14px 10px; font-size: 12px; line-height: 1.5; color: #99a; }
+        footer a { color: #7cbcff; }
+        @media (max-width: 600px) { header .subtitle { display: none; } header { padding: 18px 100px 16px 64px; } .hamburger { top: 10px; } .sprachknopf { top: 13px; } header .back-link { display: none; } .leiste { padding: 6px 8px; } }
+    </style>
+</head>
+<body class="karten-seite">
+    <!-- Hamburger Menu Button -->
+    <button class="hamburger" onclick="toggleSidebar()" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h2>restoffel</h2>
+        </div>
+        <ul id="sidebar-nav"></ul>
+    </nav>
+    
+    <!-- Overlay für Mobile -->
+    <div id="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>🌍 Weltwetterkarte</h1>
+            <p class="subtitle">Wolken aus dem All und Regen vom Radar, direkt in deinem Browser zu einer Karte gerechnet. Aktualisiert sich von selbst.</p>
+        </header>
+        
+        <main>
+            <div id="karte">
+                <canvas id="cv" role="img" aria-label="Weltkarte mit aktuellem Satellitenbild und Regenradar"></canvas>
+                <div id="stand" aria-live="polite" data-fest></div>
+            </div>
+            <div class="leiste">
+                <button type="button" data-v="welt">Welt</button><button type="button" data-v="europa">Europa</button><button type="button" data-v="de">Deutschland</button>
+                <button type="button" id="ort" title="Meinen Standort auf der Karte zeigen (bleibt in deinem Browser)" aria-label="Meinen Standort auf der Karte zeigen (bleibt in deinem Browser)">📍</button>
+                <label><input type="checkbox" id="c-sat" checked> Satellit</label>
+                <label><input type="checkbox" id="c-regen" checked> Regen</label>
+                <label><input type="checkbox" id="c-orte" checked> Orte</label>
+                <button type="button" id="voll" title="Vollbild" aria-label="Vollbild">⛶</button>
+                <div class="zeit"><button type="button" id="play" title="Regenfilm abspielen" aria-label="Regenfilm abspielen">▶</button><input type="range" id="sl" min="-12" max="24" value="0" aria-label="Zeitpunkt des Regens"><div id="uhr" data-fest></div></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Wolken: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> / EUMETSAT (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, umgerechnet) · Regen: Deutscher Wetterdienst über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a>, nur Deutschland und Umgebung · Grenzen: Natural Earth. Näherung, keine amtliche Wetterinformation. <a href="hinweise.html">Hinweise</a></p>
+            <p>© 2026 restoffel</p>
+        </footer>
+    </div>
+    
+    <!-- Deutsch/Englisch -->
+    <script src="js/englisch.js"></script>
+    <script src="js/sprache.js"></script>
+    <!-- Karte: Rechenkern (Projektionen, Umrechnung) und Bedienung -->
+    <script src="karte/weltkarte-kern.js"></script>
+    <script src="js/weltwetter.js" defer></script>
+    <!-- Standard Navigation Script -->
+    <script src="js/navigation.js"></script>
+    
+    <!-- Besucherstatistik (GoatCounter, ohne Cookies) -->
+    <script data-goatcounter="https://restoffel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script src="js/besucher.js" defer></script>
+</body>
+</html>
