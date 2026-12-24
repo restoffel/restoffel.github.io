@@ -11,11 +11,13 @@
   // Zahlen und Datumsangaben englisch
   const nf = Intl.NumberFormat; const NF = function (l, o) { return new nf(l === 'de-DE' ? 'en-GB' : l, o); }; NF.prototype = nf.prototype; NF.supportedLocalesOf = nf.supportedLocalesOf; Intl.NumberFormat = NF;
   [[Date, 'toLocaleString'], [Date, 'toLocaleDateString'], [Date, 'toLocaleTimeString'], [Number, 'toLocaleString']].forEach(([K, m]) => { const o = K.prototype[m]; K.prototype[m] = function (l, x) { return o.call(this, l === 'de-DE' ? 'en-GB' : l, x); }; });
+  const teil = k => { let r = D.texte[k]; if (r !== undefined) return r; r = k; D.muster.forEach(m => { r = r.replace(m[0], m[1]); }); return r === k ? null : r; };
   function u(t) {
-    const k = t.replace(/\s+/g, ' ').trim(); if (!k || !/[A-Za-zÄÖÜäöü]{2}/.test(k)) return t; let r = cache.get(k);
+    if (t.includes('\n') && t.trim().includes('\n') && /[=\[]|\d\d:\d\d:\d\d/.test(t)) return t.split('\n').map(z => { D.muster.forEach(m => { z = z.replace(m[0], m[1]); }); return z; }).join('\n');
+    const k = t.replace(/\s+/g, ' ').trim(); if (!k || !/[A-Za-zÄÖÜäöü]{2}|^\d+ T$/.test(k)) return t; let r = cache.get(k);
     if (r === undefined) {
-      r = D.texte[k]; if (r === undefined) { r = k; let n = false; D.muster.forEach(m => { const x = r.replace(m[0], m[1]); if (x !== r) { r = x; n = true; } }); if (!n) { r = null; fehlt.add(k); } }
-      cache.set(k, r); if (cache.size > 6000) cache.clear();
+      r = teil(k); const x = r === null ? k : r; if (D.texte[k] === undefined && x.includes(' · ')) { const y = x.split(' · ').map(q => teil(q) || q).join(' · '); r = y === k ? null : y; }
+      if (r === null && !/^[\w.\\:-]+$/.test(k)) fehlt.add(k); cache.set(k, r); if (cache.size > 6000) cache.clear();
     }
     return r === null ? t : t.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, b) => a + r + b);
   }

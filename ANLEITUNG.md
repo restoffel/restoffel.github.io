@@ -64,6 +64,20 @@
 5. Auf die Website hochladen
 ```
 
+## Deutsch und Englisch
+
+- Seiten werden auf Deutsch geschrieben. `js/sprache.js` zeigt oben rechts den Umschalter DE/EN und tauscht die Texte aus.
+- Die englischen Texte stehen in `js/englisch.js`: links der deutsche Text (genau so wie auf der Seite), rechts der englische.
+- Neuen Text ergänzt oder geändert? Den Eintrag dort anpassen, sonst bleibt diese Stelle auf Englisch einfach deutsch.
+- Direkt auf Englisch verlinken: `?lang=en` an die Adresse hängen.
+
+## Weltwetterkarte und Solar-Manager-Demo
+
+- `weltwetter.html` mit `js/weltwetter.js` (Bedienung) und `karte/weltkarte-kern.js` (Umrechnung der Karten, wird auch von der Demo benutzt).
+- `solar-demo/static` und `solar-demo/plugins` sind Kopien der echten Oberfläche und werden aus dem Solar-Projekt erzeugt
+  (`python Entwicklung/webseite_demo.py <Pfad zu diesem Repo>`). Dort nichts von Hand ändern.
+- `solar-demo/sim` ist der simulierte Server der Demo (Haus, Auto, Dienste, englische Texte). Den pflegt man hier.
+
 ## Struktur der Website
 
 ```
@@ -71,12 +85,17 @@ restoffel.github.io/
 ├── index.html          # Startseite
 ├── kinderlieder.html   # Kinderlieder-Videos
 ├── sternenfotos.html   # Sternenfotos
+├── weltwetter.html     # Weltwetterkarte (karte/, js/weltwetter.js)
+├── solar-manager.html  # Solar-Manager, Live-Demo in solar-demo/
+├── solar-architektur.html # Architektur und Factsheet
 ├── TEMPLATE.html       # Vorlage für neue Seiten
 ├── ANLEITUNG.md        # Diese Anleitung
 ├── css/
 │   └── styles.css      # Standard-Styles für alle Seiten
 └── js/
-    └── navigation.js   # Navigation für alle Seiten
+    ├── navigation.js   # Navigation für alle Seiten
+    ├── sprache.js      # Umschalter Deutsch/Englisch
+    └── englisch.js     # Englische Texte
 ```
 
 ## Responsive Design

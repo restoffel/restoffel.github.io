@@ -45,6 +45,7 @@
     function setze(s) {
         if (s === jetzt) return;
         jetzt = s; merke(s); document.documentElement.lang = s; uebersetze(); knopf();
+        document.querySelectorAll('iframe[src*="solar-demo/"]').forEach(function (f) { f.src = f.src.split('?')[0] + '?lang=' + s; });
         window.dispatchEvent(new CustomEvent('sprache', { detail: s }));
     }
     function los() {
@@ -56,5 +57,5 @@
         }
         uebersetze(); knopf();
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(los); }); else los();       // nach der Navigation
 })();

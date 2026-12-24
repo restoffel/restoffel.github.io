@@ -310,4 +310,4 @@ footer a:hover {
 .sprachknopf button { border: 0; background: none; color: #bcd; font: 600 13px/1 'Segoe UI', Tahoma, sans-serif; padding: 11px 11px; min-width: 40px; cursor: pointer; }
 .sprachknopf button.an { background: #4da6ff; color: #0f0f23; }
 .sprachknopf button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
-@media (max-width: 600px) { body:not(.karten-seite) header h1 { padding: 0 52px; } }
+@media (max-width: 600px) { body:not(.karten-seite) header { padding-top: 70px; } }

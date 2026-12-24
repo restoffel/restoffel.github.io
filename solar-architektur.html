@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architektur und Factsheet | restoffel</title>
+    
+    <!-- Favicon (Standard von Hauptseite) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Open Graph / Social Media Meta Tags (Standard von Hauptseite) -->
+    <meta property="og:title" content="Architektur und Factsheet | restoffel">
+    <meta property="og:description" content="Solar-Manager: Factsheet, Systeme, KI-Schnittstelle und Aufbau des Heim-Energie-Managers.">
+    <meta property="og:url" content="https://restoffel.github.io/solar-architektur.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="restoffel - Weltraumbild mit Erde">
+    
+    <!-- Twitter Card (Standard von Hauptseite) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architektur und Factsheet | restoffel">
+    <meta name="twitter:description" content="Solar-Manager: Factsheet, Systeme, KI-Schnittstelle und Aufbau des Heim-Energie-Managers.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+    <meta name="twitter:image:alt" content="restoffel - Weltraumbild mit Erde">
+    
+    <meta name="description" content="Solar-Manager: Factsheet, Systeme, KI-Schnittstelle und Aufbau des Heim-Energie-Managers.">
+    
+    <!-- Theme Color (Standard) -->
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Apple Touch Icon (Standard) -->
+    <link rel="apple-touch-icon" href="favicon.svg">
+    
+    <!-- Web App Manifest (Standard) -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Standard Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    
+    <!-- Seiten-spezifische Styles -->
+    <style>
+        main { padding: 24px 20px 40px; max-width: 1060px; margin: 0 auto; color: #dde; line-height: 1.6; }
+        main h2 { color: #4da6ff; font-size: 1.35em; margin: 38px 0 12px; }
+        main h3 { color: #ffc14d; font-size: 1.05em; margin: 22px 0 6px; }
+        main p { margin: 0 0 12px; max-width: 760px; }
+        main a { color: #7cbcff; }
+        .knopf { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 18px; border-radius: 10px; border: 1px solid rgba(77,166,255,.5); color: #dfe8f5 !important; text-decoration: none; font-weight: 600; }
+        .knopf:hover { background: rgba(77,166,255,.18); }
+        .knopf.haupt { background: #4da6ff; color: #0f0f23 !important; border-color: #4da6ff; }
+        .knopf.haupt:hover { background: #7cbcff; }
+        .reihe { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+        .fakten { width: 100%; border-collapse: collapse; }
+        .fakten th, .fakten td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid rgba(124,188,255,.18); }
+        .fakten th { width: 190px; color: #9cc8f5; font-weight: 600; }
+        .punkte { list-style: none; padding: 0; margin: 0; columns: 2 330px; column-gap: 34px; }
+        .punkte li { break-inside: avoid; padding: 7px 0 7px 22px; position: relative; }
+        .punkte li::before { content: ""; position: absolute; left: 3px; top: 1.05em; width: 8px; height: 8px; border-radius: 50%; background: #ffc14d; }
+        .bild { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(124,188,255,.25); display: block; }
+        .plan { overflow-x: auto; margin: 10px 0 16px; } .plan svg { min-width: 720px; width: 100%; height: auto; display: block; }
+        .plan text { fill: #e8eef7; font: 600 14px 'Segoe UI', system-ui, sans-serif; } .plan .k { fill: #a9bacd; font-weight: 400; font-size: 12.5px; }
+        .plan rect { fill: #1b2140; stroke: #4c6286; } .plan .kern { stroke: #ffc14d; stroke-width: 2; } .plan .gl { stroke: #35c093; }
+        .plan path { fill: none; stroke: #7c93b5; stroke-width: 1.6; marker-end: url(#pf); }
+        @media (max-width: 600px) { .fakten, .fakten tbody, .fakten tr, .fakten th, .fakten td { display: block; width: auto; } .fakten th { border: 0; padding: 12px 0 0; } .fakten td { padding: 2px 0 12px; } }
+    </style>
+</head>
+<body>
+    <!-- Hamburger Menu Button -->
+    <button class="hamburger" onclick="toggleSidebar()" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h2>restoffel</h2>
+        </div>
+        <ul id="sidebar-nav"></ul>
+    </nav>
+    
+    <!-- Overlay für Mobile -->
+    <div id="overlay"></div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>🧩 Architektur und Factsheet</h1>
+            <p class="subtitle">Solar-Manager: was er kann, worauf er läuft und wie er aufgebaut ist</p>
+            <a href="solar-manager.html" class="back-link">↩ Zurück zum Solar-Manager</a>
+        </header>
+        
+        <main>
+            <div class="reihe"><a class="knopf haupt" href="solar-demo/index.html">Live-Demo öffnen</a><a class="knopf" href="#aufbau">Aufbau</a><a class="knopf" href="#ki">KI-Schnittstelle</a><a class="knopf" href="solar-manager.html">Solar-Manager</a></div>
+            <h2 id="fakten">Factsheet</h2>
+            <table class="fakten">
+                <tr><th>Was ist das?</th><td>Ein Energie-Manager für zu Hause. Er lädt das Elektroauto mit eigenem Sonnenstrom und zeigt Solar, Netz, Hausakku, Auto, Wetter, Gas und Zähler in einer Oberfläche.</td></tr>
+                <tr><th>Rechner im Haus</th><td>Windows 8.1, 10 oder 11 und Linux (auch Raspberry Pi). macOS ist grundsätzlich möglich. Ein alter Laptop mit 4 GB Arbeitsspeicher genügt.</td></tr>
+                <tr><th>Nur unter Windows</th><td>Ruhezustand mit Weckaufgabe und Eintrag im Autostart. Unter Linux übernehmen das die Bordmittel des Systems.</td></tr>
+                <tr><th>Voraussetzung</th><td>Python 3.8 oder neuer. Keine Datenbank und kein Webserver extra nötig, SQLite und der Server sind eingebaut.</td></tr>
+                <tr><th>Anzeige</th><td>Jeder aktuelle Browser auf PC, Tablet und Handy. Dazu eine Android-App (ab Android 7) und ein Programmfenster für ältere Windows-Rechner, das ohne Browser auskommt.</td></tr>
+                <tr><th>Geräte</th><td>SMA-Wechselrichter mit Hausakku, go-e Wallbox, Renault-Fahrzeuge über das Renault-Konto. Die Anbindungen sind getrennte Bausteine und lassen sich gegen andere Geräte tauschen.</td></tr>
+                <tr><th>Datenquellen</th><td>Open-Meteo, Deutscher Wetterdienst (Regenradar), MET Norway und EUMETSAT (Satellitenbilder), eigene CSV-Dateien und SQLite-Datenbanken.</td></tr>
+                <tr><th>KI-Schnittstelle</th><td>Ja, getestet mit Claude. Das ganze Projekt ist für Vibe-Coding ausgelegt: Wünsche in normaler Sprache beschreiben, die KI ändert den Code, ein Knopf spielt es ein.</td></tr>
+                <tr><th>Datenschutz</th><td>Läuft im eigenen Haus, ohne eigene Cloud. Zugriff von unterwegs über ein VPN wie WireGuard. Anmeldung mit Passwort, Befehle zusätzlich mit PIN.</td></tr>
+                <tr><th>Sprache</th><td>Oberfläche auf Deutsch, die Live-Demo auch auf Englisch.</td></tr>
+            </table>
+            <h2>Was es alles kann</h2>
+            <ul class="punkte">
+                <li>Auto mit Solar-Überschuss laden, Strom und Phasen folgen der Sonne</li>
+                <li>Wochenplan mit Abfahrt, Zielstand, Modus und Homeoffice je Tag</li>
+                <li>Netzstrom nur, wenn die Sonne bis zur Abfahrt nicht reicht, und dann so spät wie möglich</li>
+                <li>Energiefluss live mit Wellen, die mit der Leistung wachsen</li>
+                <li>Ladeplan als Vorschau, mit Rechenweg in Klartext</li>
+                <li>Hausakku nach Tagesprognose laden</li>
+                <li>Solarprognose aus Wettermodellen, selbst nachgelernt</li>
+                <li>Solar-Ertrag je Tag, Woche, Monat und Jahr</li>
+                <li>Regenradar mit zwei Stunden Vorhersage und Satellitenbild der ganzen Erde</li>
+                <li>Gasvorrat mit Modell und Prognose bis zur nächsten Tankung</li>
+                <li>Strom-, Gas- und Wasserzähler mit Kosten und Hochrechnung</li>
+                <li>Zähler am Handy eintragen, auch ohne Verbindung, später automatisch abgleichen</li>
+                <li>Kacheln frei anordnen, eigene Reiter und eigene Kacheln als Plugin</li>
+                <li>Beliebige Reihen aus CSV, SQL oder per HTTP anzeigen und auswerten</li>
+                <li>Run-Manager: Dienste starten, stoppen, Protokolle lesen, Konsole</li>
+                <li>Aktualisieren per Knopf, mit Prüfung und Bericht</li>
+                <li>Selbstschutz: abgestürzte Skripte starten von allein neu</li>
+                <li>Nachtruhe: Rechner schlafen legen und rechtzeitig aufwecken</li>
+            </ul>
+            <h2 id="aufbau">Aufbau</h2>
+            <p>Alles läuft auf einem Rechner im Haus. Jede Aufgabe ist ein eigener Prozess. Fällt einer aus, laufen die anderen weiter.</p>
+            <div class="plan"><svg viewBox="0 0 960 470" role="img" aria-label="Aufbau: Geräte und Datenquellen links, Rechner im Haus in der Mitte, Anzeigen rechts"><defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" style="marker-end:none;stroke-width:1.8"/></marker></defs><text class="k" x="20" y="20">Geräte und Quellen</text><text class="k" x="330" y="20">Rechner im Haus</text><text class="k" x="710" y="20">Bedienung</text><rect x="20" y="34" width="210" height="56" rx="8"/><text x="125" y="58" text-anchor="middle">Wechselrichter, Hausakku</text><text class="k" x="125" y="77" text-anchor="middle">PV, Netz, Akku</text><rect x="20" y="106" width="210" height="56" rx="8"/><text x="125" y="130" text-anchor="middle">Wallbox</text><text class="k" x="125" y="149" text-anchor="middle">Status und Ladestrom</text><rect x="20" y="178" width="210" height="56" rx="8"/><text x="125" y="202" text-anchor="middle">Elektroauto</text><text class="k" x="125" y="221" text-anchor="middle">Ladestand</text><rect x="20" y="250" width="210" height="56" rx="8"/><text x="125" y="274" text-anchor="middle">Wetterdienste</text><text class="k" x="125" y="293" text-anchor="middle">Vorhersage, Radar, Satellit</text><rect x="20" y="322" width="210" height="56" rx="8"/><text x="125" y="346" text-anchor="middle">Zähler</text><text class="k" x="125" y="365" text-anchor="middle">Strom, Gas, Wasser</text><rect x="330" y="34" width="280" height="56" rx="8"/><text x="470" y="58" text-anchor="middle">Zähler-Emulator</text><text class="k" x="470" y="77" text-anchor="middle">Überschuss, Regelung des Hausakkus</text><rect class="kern" x="330" y="122" width="280" height="74" rx="8"/><text x="470" y="146" text-anchor="middle">Lademanager</text><text class="k" x="470" y="165" text-anchor="middle">Planer: Wochenplan, Prognose, Ziel</text><text class="k" x="470" y="182" text-anchor="middle">Regler: Ampere und Phasen</text><rect x="330" y="228" width="280" height="56" rx="8"/><text x="470" y="252" text-anchor="middle">Wetter, Radar, Ertrag, Gas</text><text class="k" x="470" y="271" text-anchor="middle">eigene Prozesse, niedrige Priorität</text><rect class="kern" x="330" y="316" width="280" height="56" rx="8"/><text x="470" y="340" text-anchor="middle">Dashboard-Server</text><text class="k" x="470" y="359" text-anchor="middle">Live-Werte, Verlauf, Befehle</text><rect x="330" y="404" width="280" height="52" rx="8"/><text x="470" y="428" text-anchor="middle">Run-Manager</text><text class="k" x="470" y="447" text-anchor="middle">startet, überwacht, aktualisiert</text><rect class="gl" x="710" y="122" width="230" height="56" rx="8"/><text x="825" y="146" text-anchor="middle">Browser</text><text class="k" x="825" y="165" text-anchor="middle">Dashboard am PC und Handy</text><rect class="gl" x="710" y="214" width="230" height="56" rx="8"/><text x="825" y="238" text-anchor="middle">Android-App Solar Home</text><text class="k" x="825" y="257" text-anchor="middle">Zähler auch ohne Verbindung</text><rect class="gl" x="710" y="306" width="230" height="56" rx="8"/><text x="825" y="330" text-anchor="middle">Programmfenster</text><text class="k" x="825" y="349" text-anchor="middle">für ältere Windows-Rechner</text><rect class="gl" x="710" y="398" width="230" height="56" rx="8"/><text x="825" y="422" text-anchor="middle">KI-Assistent</text><text class="k" x="825" y="441" text-anchor="middle">Berichte lesen, Code ändern</text><path d="M230 62H326"/><path d="M230 134H270V150H326"/><path d="M326 172H286V206H234"/><path d="M230 278H280V258H326"/><path d="M230 350H326"/><path d="M470 90V118"/><path d="M430 200V218H300V338H326"/><path d="M560 228V200"/><path d="M470 284V312"/><path d="M610 338H660V150H706"/><path d="M660 242H706"/><path d="M660 334H706"/><path d="M610 430H706"/><path d="M470 404V376"/></svg></div>
+            <table class="fakten">
+                <tr><th>Zähler-Emulator</th><td>Liest Wechselrichter und Hausakku mehrmals pro Sekunde, regelt die Akkuladung und meldet den Überschuss an den Lademanager.</td></tr>
+                <tr><th>Lademanager</th><td>Der Planer entscheidet jede Sekunde, ob und womit geladen wird. Der Regler setzt das an der Wallbox um: hoch in Schritten, runter sofort.</td></tr>
+                <tr><th>Dashboard-Server</th><td>Kleiner Webserver im selben Prozess. Schickt die Live-Werte jede Sekunde an alle offenen Anzeigen und nimmt Befehle entgegen.</td></tr>
+                <tr><th>Hintergrund-Dienste</th><td>Wettervorhersage, Radar und Satellit, Ertrags-Vorberechnung und Gas-Modell. Sie laufen mit niedriger Priorität, damit der Rechner flüssig bleibt.</td></tr>
+                <tr><th>Run-Manager</th><td>Startet und überwacht die anderen Prozesse und spielt Aktualisierungen ein. Läuft getrennt und bleibt deshalb erreichbar, wenn alles andere neu startet.</td></tr>
+            </table>
+            <h2>Wie der Planer entscheidet</h2>
+            <div class="plan"><svg viewBox="0 0 960 250" role="img" aria-label="Entscheidung des Planers, jede Sekunde neu"><defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" style="marker-end:none;stroke-width:1.8"/></marker></defs><rect x="10" y="90" width="150" height="56" rx="8"/><text x="85" y="114" text-anchor="middle">Von Hand?</text><text class="k" x="85" y="133" text-anchor="middle">Auto, Jetzt, Stopp</text><rect x="200" y="90" width="150" height="56" rx="8"/><text x="275" y="114" text-anchor="middle">Ladetag?</text><text class="k" x="275" y="133" text-anchor="middle">Wochenplan</text><rect x="390" y="90" width="160" height="56" rx="8"/><text x="470" y="114" text-anchor="middle">Ziel erreicht?</text><text class="k" x="470" y="133" text-anchor="middle">Akkustand, Abfahrt</text><rect x="590" y="90" width="170" height="56" rx="8"/><text x="675" y="114" text-anchor="middle">Wird es knapp?</text><text class="k" x="675" y="133" text-anchor="middle">spätester Netzstart</text><rect x="800" y="12" width="150" height="56" rx="8"/><text x="875" y="36" text-anchor="middle">Netzstrom</text><text class="k" x="875" y="55" text-anchor="middle">volle Leistung</text><rect class="kern" x="800" y="170" width="150" height="56" rx="8"/><text x="875" y="194" text-anchor="middle">Solarstrom</text><text class="k" x="875" y="213" text-anchor="middle">nur der Überschuss</text><rect x="290" y="184" width="200" height="46" rx="8"/><text x="390" y="212" text-anchor="middle">nicht laden</text><path d="M160 118H196"/><path d="M350 118H386"/><path d="M550 118H586"/><path d="M760 106H780V40H796"/><path d="M760 130H780V198H796"/><path d="M275 146V204H286"/><path d="M470 146V180"/><text class="k" x="786" y="80">ja</text><text class="k" x="786" y="160">nein</text><text class="k" x="205" y="176">nein</text><text class="k" x="478" y="170">ja</text></svg></div>
+            <p>„Wird es knapp?“ heißt: Reicht die Zeit bis zur Abfahrt gerade noch, um das Ziel mit voller Leistung zu erreichen? Bis dahin wartet der Planer auf die Sonne.</p>
+            <h2>Wie die Wetterkarte entsteht</h2>
+            <div class="plan"><svg viewBox="0 0 960 170" role="img" aria-label="So entsteht die Wetterkarte"><defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" style="marker-end:none;stroke-width:1.8"/></marker></defs><rect x="10" y="10" width="220" height="56" rx="8"/><text x="120" y="34" text-anchor="middle">Satellitenbild Europa</text><text class="k" x="120" y="53" text-anchor="middle">flächentreue Projektion</text><rect x="10" y="100" width="220" height="56" rx="8"/><text x="120" y="124" text-anchor="middle">Satellitenbild Welt</text><text class="k" x="120" y="143" text-anchor="middle">Robinson-Projektion</text><rect class="kern" x="310" y="54" width="240" height="60" rx="8"/><text x="430" y="78" text-anchor="middle">Umrechnung je Bildpunkt</text><text class="k" x="430" y="97" text-anchor="middle">innen RADOLAN, außen Robinson</text><rect x="630" y="54" width="150" height="60" rx="8"/><text x="705" y="78" text-anchor="middle">Eine Karte</text><text class="k" x="705" y="97" text-anchor="middle">ganze Erde</text><rect x="820" y="54" width="130" height="60" rx="8"/><text x="885" y="78" text-anchor="middle">Regenradar</text><text class="k" x="885" y="97" text-anchor="middle">exakt darüber</text><path d="M230 38H270V74H306"/><path d="M230 128H270V94H306"/><path d="M550 84H626"/><path d="M820 84H784"/></svg></div>
+            <p>Deutschland liegt genau im Gitter des Radars, damit Regen, Grenzen und Orte zusammenpassen. Nach außen geht die Karte weich in eine Weltkarte über. Die <a href="weltwetter.html">Weltwetterkarte</a> rechnet das direkt in deinem Browser.</p>
+            <h2 id="ki">KI-Schnittstelle und Vibe-Coding</h2>
+            <p>Das Projekt ist so gebaut, dass eine KI darin arbeiten kann, ohne vorher alles erklärt zu bekommen. Getestet ist es mit Claude.</p>
+            <table class="fakten">
+                <tr><th>Einstieg</th><td>Eine Übersicht nur für die KI erklärt Dateien, Regeln, Entscheidungen und offene Wünsche.</td></tr>
+                <tr><th>Daten</th><td>Der Rechner stellt auf Wunsch ein Paket mit Auszügen zusammen. Vor dem Senden sieht man genau, was drin ist. Passwörter und persönliche Angaben sind entfernt.</td></tr>
+                <tr><th>Rückmeldung</th><td>Nach jeder Aktualisierung geht ein bereinigter Bericht zurück. Die KI sieht damit selbst, ob alles gestartet ist.</td></tr>
+                <tr><th>Leitplanken</th><td>Geheimnisse liegen außerhalb des Projekts, Tests laufen mit erfundenen Zahlen, und eingespielt wird erst auf Knopfdruck.</td></tr>
+            </table>
+            <h2>Technik kurz</h2>
+            <table class="fakten">
+                <tr><th>Server</th><td>Python, aiohttp, SQLite, NumPy</td></tr>
+                <tr><th>Oberfläche</th><td>JavaScript ohne Framework, ECharts, GridStack, als Web-App installierbar</td></tr>
+                <tr><th>Programmfenster</th><td>Python mit Qt</td></tr>
+                <tr><th>Android-App</th><td>Java, mit eingebauter Offline-Seite und VPN-Anbindung</td></tr>
+                <tr><th>Übertragung</th><td>HTTP mit Server-Sent Events für Live-Werte, UDP und Modbus zu den Geräten</td></tr>
+            </table>
+        </main>
+        
+        <footer>
+            <p>© 2026 restoffel</p>
+        </footer>
+    </div>
+    
+    <!-- Deutsch/Englisch -->
+    <script src="js/englisch.js"></script>
+    <script src="js/sprache.js"></script>
+    <!-- Standard Navigation Script -->
+    <script src="js/navigation.js"></script>
+    
+    <!-- Besucherstatistik (GoatCounter, ohne Cookies) -->
+    <script data-goatcounter="https://restoffel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script src="js/besucher.js" defer></script>
+</body>
+</html>

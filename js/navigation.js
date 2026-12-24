@@ -7,7 +7,8 @@ const pages = [
     { name: "Sternenfotos", url: "sternenfotos.html" },
     { name: "Dokumente", url: "dokumente.html" },
     { name: "Weltwetterkarte", url: "weltwetter.html" },
-    { name: "Solar-Manager", url: "solar-manager.html" },
+    { name: "Solar-Manager (Live-Demo)", url: "solar-manager.html" },
+    { name: "Solar-Manager: Architektur", url: "solar-architektur.html" },
     { name: "Feedback", url: "feedback.html" },
     { name: "Hinweise", url: "hinweise.html" }
 ];

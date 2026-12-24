@@ -11,7 +11,7 @@
     
     <!-- Open Graph / Social Media Meta Tags (Standard von Hauptseite) -->
     <meta property="og:title" content="Solar-Manager | restoffel">
-    <meta property="og:description" content="Solar-Manager: Auto mit Sonnenstrom laden, Energiefluss live sehen. Coming Soon.">
+    <meta property="og:description" content="Solar-Manager: Auto mit eigenem Sonnenstrom laden, Energiefluss live sehen. Live-Demo mit der echten Oberfläche und echtem Wetter.">
     <meta property="og:url" content="https://restoffel.github.io/solar-manager.html">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
@@ -21,10 +21,12 @@
     
     <!-- Twitter Card (Standard von Hauptseite) -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="restoffel">
-    <meta name="twitter:description" content="Willkommen auf meiner Website - Entdecke Kinderlieder, Sternenfotos und mehr!">
+    <meta name="twitter:title" content="Solar-Manager | restoffel">
+    <meta name="twitter:description" content="Solar-Manager: Auto mit eigenem Sonnenstrom laden, Energiefluss live sehen. Live-Demo mit der echten Oberfläche und echtem Wetter.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
     <meta name="twitter:image:alt" content="restoffel - Weltraumbild mit Erde">
+    
+    <meta name="description" content="Solar-Manager: Auto mit eigenem Sonnenstrom laden, Energiefluss live sehen. Live-Demo mit der echten Oberfläche und echtem Wetter.">
     
     <!-- Theme Color (Standard) -->
     <meta name="theme-color" content="#1a1a2e">
@@ -39,45 +41,39 @@
     <link rel="stylesheet" href="css/styles.css">
     
     
-    <!-- Seiten-spezifische Styles hier einfügen -->
+    <!-- Seiten-spezifische Styles -->
     <style>
-        main { padding: 24px 20px 40px; max-width: 1100px; margin: 0 auto; }
-        .soon { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px;
-            background: rgba(255,193,77,.15); color: #ffc14d; border: 1px solid rgba(255,193,77,.5);
-            font-weight: 600; letter-spacing: .08em; font-size: .85em; text-transform: uppercase; }
-        .pitch { color: #dde; line-height: 1.6; max-width: 720px; margin: 0 auto 22px; text-align: center; font-size: 1.1em; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 26px; }
-        .feature { background: rgba(255,255,255,.04); border: 1px solid rgba(77,166,255,.25); border-radius: 12px; padding: 14px 16px; }
-        .feature b { display: block; color: #4da6ff; margin-bottom: 4px; }
-        .feature span { color: #bbc; font-size: .93em; line-height: 1.45; }
-        .actions { text-align: center; margin: 0 0 18px; }
-        .open-btn { display: inline-block; background: #4da6ff; color: #0f0f23; font-weight: 600;
-            padding: 10px 18px; border-radius: 10px; text-decoration: none; }
-        .open-btn:hover { background: #7cbcff; }
-        .frame-wrap { border: 1px solid rgba(77,166,255,.35); border-radius: 14px; overflow: hidden;
-            box-shadow: 0 0 24px rgba(77,166,255,.15); background: #121715; }
-        .frame-wrap iframe { display: block; width: 100%; height: 82vh; min-height: 560px; border: 0; }
-        .hint { color: #99a; font-size: .9em; text-align: center; margin-top: 12px; }
-        .frame-wrap { position: relative; }
-        .tap { display: none; }
-        @media (max-width: 768px) {
-            .frame-wrap iframe { height: 72vh; min-height: 0; pointer-events: none; }
-            .tap { display: flex; position: absolute; inset: 0; align-items: flex-end; justify-content: center;
-                padding-bottom: 22px; text-decoration: none;
-                background: linear-gradient(to bottom, rgba(15,15,35,0) 55%, rgba(15,15,35,.85)); }
-            .tap span { background: #4da6ff; color: #0f0f23; font-weight: 700; padding: 12px 22px;
-                border-radius: 999px; box-shadow: 0 4px 18px rgba(0,0,0,.4); }
-        }
-        h2.sec { text-align: center; color: #fff; font-size: 1.3em; margin: 6px 0 14px; }
+        main { padding: 24px 20px 40px; max-width: 1060px; margin: 0 auto; color: #dde; line-height: 1.6; }
+        main h2 { color: #4da6ff; font-size: 1.35em; margin: 38px 0 12px; }
+        main h3 { color: #ffc14d; font-size: 1.05em; margin: 22px 0 6px; }
+        main p { margin: 0 0 12px; max-width: 760px; }
+        main a { color: #7cbcff; }
+        .knopf { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 18px; border-radius: 10px; border: 1px solid rgba(77,166,255,.5); color: #dfe8f5 !important; text-decoration: none; font-weight: 600; }
+        .knopf:hover { background: rgba(77,166,255,.18); }
+        .knopf.haupt { background: #4da6ff; color: #0f0f23 !important; border-color: #4da6ff; }
+        .knopf.haupt:hover { background: #7cbcff; }
+        .reihe { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+        .fakten { width: 100%; border-collapse: collapse; }
+        .fakten th, .fakten td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid rgba(124,188,255,.18); }
+        .fakten th { width: 190px; color: #9cc8f5; font-weight: 600; }
+        .punkte { list-style: none; padding: 0; margin: 0; columns: 2 330px; column-gap: 34px; }
+        .punkte li { break-inside: avoid; padding: 7px 0 7px 22px; position: relative; }
+        .punkte li::before { content: ""; position: absolute; left: 3px; top: 1.05em; width: 8px; height: 8px; border-radius: 50%; background: #ffc14d; }
+        .bild { width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(124,188,255,.25); display: block; }
+        .plan { overflow-x: auto; margin: 10px 0 16px; } .plan svg { min-width: 720px; width: 100%; height: auto; display: block; }
+        .plan text { fill: #e8eef7; font: 600 14px 'Segoe UI', system-ui, sans-serif; } .plan .k { fill: #a9bacd; font-weight: 400; font-size: 12.5px; }
+        .plan rect { fill: #1b2140; stroke: #4c6286; } .plan .kern { stroke: #ffc14d; stroke-width: 2; } .plan .gl { stroke: #35c093; }
+        .plan path { fill: none; stroke: #7c93b5; stroke-width: 1.6; marker-end: url(#pf); }
+        @media (max-width: 600px) { .fakten, .fakten tbody, .fakten tr, .fakten th, .fakten td { display: block; width: auto; } .fakten th { border: 0; padding: 12px 0 0; } .fakten td { padding: 2px 0 12px; } }
+        .lead { font-size: 1.15em; }
+        .wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+        .wahl a { display: block; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(77,166,255,.45); text-decoration: none; background: rgba(77,166,255,.07); }
+        .wahl a:hover { background: rgba(77,166,255,.2); } .wahl strong { display: block; color: #ffc14d; font-size: 1.1em; } .wahl span { color: #cdd8e6; font-size: .95em; }
+        .rahmen { border: 1px solid rgba(77,166,255,.35); border-radius: 10px; overflow: hidden; background: #121715; } .rahmen { height: 78vh; min-height: 540px; } .rahmen iframe { display: block; width: 133.4%; height: 133.4%; border: 0; transform: scale(.75); transform-origin: 0 0; }
+        @media (max-width: 700px) { .rahmen { display: none; } }
+        .klein { color: #a9b6c6; font-size: .93em; margin-top: 10px !important; }
+        .bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     </style>
-    
-    <!-- Seiten-spezifische Meta Tags hier überschreiben (optional) -->
-    <!-- 
-    <meta property="og:title" content="DEIN SEITENTITEL | restoffel">
-    <meta property="og:description" content="DEINE BESCHREIBUNG">
-    <meta property="og:url" content="https://restoffel.github.io/DEINE-SEITE.html">
-    <meta property="og:image" content="DEIN-BILD-URL">
-    -->
 </head>
 <body>
     <!-- Hamburger Menu Button -->
@@ -103,29 +99,33 @@
         <header>
             <h1>☀️ Solar-Manager</h1>
             <p class="subtitle">Das Auto mit eigenem Sonnenstrom laden. Alles im Blick, auf jedem Gerät.</p>
-            <span class="soon">Coming Soon</span><br>
             <a href="index.html" class="back-link">↩ Zurück zur Startseite</a>
         </header>
         
         <main>
-            <p class="pitch">Ein Heim-Energie-Manager, der Photovoltaik, Batterie und E-Auto zusammenbringt.
-                Möglichst viel Sonnenstrom selbst nutzen, ohne ständig nachzuschauen.</p>
-            <div class="features">
-                <div class="feature"><b>Laden mit Überschuss</b><span>Lädt das E-Auto genau dann, wenn die Sonne mehr liefert als das Haus braucht. Mit Ziel-Akkustand und Uhrzeit.</span></div>
-                <div class="feature"><b>Energiefluss live</b><span>Solar, Haus, Netz, Batterie und Auto in einem Bild. Sekündlich aktualisiert.</span></div>
-                <div class="feature"><b>Prognose & Wetter</b><span>Ertragsprognose aus Wettermodellen, Regenradar und Tagesverlauf.</span></div>
-                <div class="feature"><b>Gas & Zähler</b><span>Füllstand, Reichweite in Tagen und alle Zählerstände an einem Ort.</span></div>
-                <div class="feature"><b>Läuft zu Hause</b><span>Kein Cloud-Zwang. Läuft auf einem alten Rechner, sparsam und robust mit Selbstüberwachung.</span></div>
-                <div class="feature"><b>Austauschbar</b><span>Modular aufgebaut: Wechselrichter, Wallbox, Auto und Datenquellen lassen sich tauschen oder ergänzen.</span></div>
+            <p class="lead">Photovoltaik, Hausakku und Elektroauto arbeiten zusammen, damit möglichst viel eigener Sonnenstrom genutzt wird, ohne dass man ständig nachschauen muss.</p>
+            <h2>Live-Demo zum Durchklicken</h2>
+            <p>Das ist die echte Oberfläche mit allen Funktionen. Haus, Auto und Zählerstände sind simuliert, das Wetter ist echt: Vorhersage, Regenradar und Satellitenbilder kommen live. Alles läuft nur in deinem Browser, du kannst nichts kaputt machen.</p>
+            <div class="wahl">
+                <a href="solar-demo/index.html"><strong>Dashboard</strong><span>Energiefluss, Laden, Wochenplan, Wetter, Gas und Zähler</span></a>
+                <a href="solar-demo/run.html"><strong>Run-Manager</strong><span>Dienste, Protokolle, Aktualisierung, Nachtruhe und Konsole</span></a>
+                <a href="solar-demo/app.html"><strong>Handy-App</strong><span>Zähler ablesen, auch ohne Verbindung, mit Abgleich</span></a>
             </div>
-            <h2 class="sec">Live-Demo zum Durchklicken</h2>
-            <p class="actions"><a class="open-btn" href="projekte/solar-manager-entwurf.html">▶ Live-Demo öffnen</a></p>
-            <div class="frame-wrap">
-                <iframe src="projekte/solar-manager-entwurf.html" title="Solar-Manager Entwurf mit Beispieldaten" loading="lazy" tabindex="-1"></iframe>
-                <a class="tap" href="projekte/solar-manager-entwurf.html" aria-label="Live-Demo im Vollbild öffnen"><span>▶ Tippen für Live-Demo</span></a>
-            </div>
-            <p class="hint">Alle Zahlen sind Beispieldaten. In der Demo Reiter antippen oder nach links und rechts wischen,
-                oben zwischen Dashboard und Run-Manager umschalten. Die PIN im System-Reiter ist beliebig.</p>
+            <div class="rahmen"><iframe src="solar-demo/index.html" title="Live-Demo des Dashboards mit simulierten Daten" loading="lazy"></iframe></div>
+            <p class="klein">PIN und Passwort sind in der Demo beliebig. Mit „Sonne simulieren“ siehst du das Laden auch nachts.</p>
+            <h2>Das Programmfenster für den PC</h2>
+            <p>Auf einem älteren Rechner ist ein Browser oft zu schwer. Dafür gibt es „Solar Home“, ein kleines Fenster mit Live-Werten, Wochenplan, Diagrammen und Run-Manager.</p>
+            <div class="bilder"><img class="bild" src="images/solar/solar-home-live.png" alt="Programmfenster Solar Home mit Energiefluss und Ladesteuerung, Beispielwerte" loading="lazy"><img class="bild" src="images/solar/solar-home-wochenplan.png" alt="Programmfenster Solar Home mit Wochenplan, Beispielwerte" loading="lazy"></div>
+            <h2>Kurz und knapp</h2>
+            <ul class="punkte">
+                <li>Lädt das Auto genau dann, wenn die Sonne mehr liefert, als das Haus braucht</li>
+                <li>Zeigt Solar, Haus, Netz, Akku und Auto jede Sekunde neu</li>
+                <li>Plant mit Wetterprognose, Abfahrtszeit und Zielstand</li>
+                <li>Läuft zu Hause auf einem alten Rechner, ohne eigene Cloud</li>
+                <li>Windows, Linux, jeder Browser und Android</li>
+                <li>Mit KI-Schnittstelle, getestet mit Claude, komplett Vibe-Coding-fähig</li>
+            </ul>
+            <div class="reihe" style="margin-top:22px"><a class="knopf haupt" href="solar-architektur.html">Architektur und Factsheet</a><a class="knopf" href="weltwetter.html">Weltwetterkarte</a></div>
         </main>
         
         <footer>
@@ -138,7 +138,8 @@
     <script src="js/sprache.js"></script>
     <!-- Standard Navigation Script -->
     <script src="js/navigation.js"></script>
-        <!-- Besucherstatistik (GoatCounter, ohne Cookies) -->
+    
+    <!-- Besucherstatistik (GoatCounter, ohne Cookies) -->
     <script data-goatcounter="https://restoffel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script src="js/besucher.js" defer></script>
 </body>

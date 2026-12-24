@@ -17,7 +17,7 @@
     }
 
     function schoen(n) {
-        return n.toLocaleString('de-DE');
+        return n.toLocaleString(window.T ? T('de-DE', 'en-GB') : 'de-DE');
     }
 
     function start() {
@@ -26,6 +26,7 @@
 
         var box = document.createElement('p');
         box.className = 'besucher';
+        box.setAttribute('data-fest', '');
         box.setAttribute('aria-live', 'polite');
         box.style.cssText = 'margin-top:6px;font-size:.85em;color:#99a;';
         footer.appendChild(box);
@@ -34,11 +35,16 @@
         Promise.all([holen(pfad), holen('TOTAL')]).then(function (w) {
             var seite = w[0], gesamt = w[1];
             if (seite === null && gesamt === null) { box.remove(); return; }
-            var teile = [];
-            if (seite !== null) teile.push('👁 ' + schoen(seite) + ' Aufrufe dieser Seite');
-            if (gesamt !== null) teile.push(schoen(gesamt) + ' insgesamt');
-            box.textContent = teile.join(' · ');
-            box.title = 'Gezählt mit GoatCounter, ohne Cookies';
+            var T = window.T || function (d) { return d; };
+            function zeige() {
+                var teile = [];
+                if (seite !== null) teile.push('👁 ' + schoen(seite) + T(' Aufrufe dieser Seite', ' views of this page'));
+                if (gesamt !== null) teile.push(schoen(gesamt) + T(' insgesamt', ' in total'));
+                box.textContent = teile.join(' · ');
+                box.title = T('Gezählt mit GoatCounter, ohne Cookies', 'Counted with GoatCounter, no cookies');
+            }
+            zeige();
+            window.addEventListener('sprache', zeige);
         });
     }
 
