@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js';
-import { sysShell, sysCall } from '../syslib.js';
+import { api, esc, toast } from '../lib.js?v=cb5c286a';
+import { sysShell, sysCall } from '../syslib.js?v=cb5c286a';
 
 // Nachtruhe: wann der Rechner schlafen geht und wieder aufwacht, Weckaufgabe in der Windows-Aufgabenplanung, Autostart des Run-Managers.
 // Der Dienst "nachtruhe" prueft das alles vor jedem Einschlafen und repariert, was abweicht; "Jetzt prüfen" macht es sofort.

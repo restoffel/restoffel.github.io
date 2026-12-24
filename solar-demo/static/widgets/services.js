@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js';
-import { sysShell, sysCall, fmtDur, reportBar } from '../syslib.js';
+import { api, esc, toast } from '../lib.js?v=cb5c286a';
+import { sysShell, sysCall, fmtDur, reportBar } from '../syslib.js?v=cb5c286a';
 
 export default {
   id: 'services', title: 'Systemmanager', description: 'Dienste auf dem Rechner: Status, Start/Stopp, alle starten/stoppen, Log', w: 12, h: 8,

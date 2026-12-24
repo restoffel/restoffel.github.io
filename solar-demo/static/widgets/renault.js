@@ -1,4 +1,4 @@
-import { api, esc, num } from '../lib.js';
+import { api, esc, num } from '../lib.js?v=cb5c286a';
 
 // Alles, was die Renault-API zuletzt geliefert hat: bekannte Felder + komplette Rohantworten (aufklappbar).
 const NAMES = { reichweite_km: ['Reichweite', 'km'], energie_kwh: ['Energie im Akku', 'kWh'], kapazitaet_kwh: ['Kapazität laut Auto', 'kWh'],

@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js';
-import { sysShell, sysCall } from '../syslib.js';
+import { api, esc, toast } from '../lib.js?v=cb5c286a';
+import { sysShell, sysCall } from '../syslib.js?v=cb5c286a';
 
 // Sammel-Paket: welche Auszuege fuer Claude vorgesehen sind (Sammeln/anfragen.json), wann erzeugt, und ihr Inhalt als Tabelle.
 const when = t => t ? new Date(t * 1000).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : 'noch nicht erzeugt';

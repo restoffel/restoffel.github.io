@@ -1,4 +1,4 @@
-import { toast } from '../lib.js';
+import { toast } from '../lib.js?v=cb5c286a';
 const DAYS = [['mon', 'Mo'], ['tue', 'Di'], ['wed', 'Mi'], ['thu', 'Do'], ['fri', 'Fr'], ['sat', 'Sa'], ['sun', 'So']];
 const MODES = [['solar', 'Solar'], ['solar_grid', 'Solar+Netz'], ['off', 'aus']];
 

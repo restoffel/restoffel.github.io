@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, cssv, noData } from '../lib.js';
+import { api, makeChart, baseOption, deepMerge, cssv, noData } from '../lib.js?v=cb5c286a';
 
 export default {
   id: 'energy', title: 'Energie je Sitzung', description: 'Geladene kWh pro Ladevorgang: Solar / Netz / Manuell', w: 5, h: 4, defaults: { n: 12, refresh_s: 120, echarts: {} },

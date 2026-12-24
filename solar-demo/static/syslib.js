@@ -1,4 +1,4 @@
-import { api, bus, esc, toast } from './lib.js';
+import { api, bus, esc, toast } from './lib.js?v=cb5c286a';
 
 // Gemeinsame Huelle der System-Kacheln: prueft /api/system/info und zeigt je nach Zustand
 //   "ausgeschaltet" (Hinweis auf local_config.py), "gesperrt" (PIN-Feld, 12 h gueltig) oder die Kachel selbst.

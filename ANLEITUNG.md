@@ -69,6 +69,7 @@
 - Seiten werden auf Deutsch geschrieben. `js/sprache.js` zeigt oben rechts den Umschalter DE/EN und tauscht die Texte aus.
 - Die englischen Texte stehen in `js/englisch.js`: links der deutsche Text (genau so wie auf der Seite), rechts der englische.
 - Neuen Text ergänzt oder geändert? Den Eintrag dort anpassen, sonst bleibt diese Stelle auf Englisch einfach deutsch.
+- Nach Änderungen an einer Datei in `js/`, `css/` oder `karte/`: in allen Seiten die Zahl hinter `?v=` um eins erhöhen, dann sehen Besucher sofort die neue Fassung.
 - Direkt auf Englisch verlinken: `?lang=en` an die Adresse hängen.
 
 ## Weltwetterkarte und Solar-Manager-Demo

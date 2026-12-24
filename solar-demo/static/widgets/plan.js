@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, cssv, esc } from '../lib.js';
+import { api, makeChart, baseOption, deepMerge, cssv, esc } from '../lib.js?v=cb5c286a';
 
 // ---- Bilanz als Kacheln: dieselben Zahlen wie der Text (Rechenweg bleibt darunter aufklappbar)
 const CSS = `.bk{display:flex;flex-direction:column;gap:6px;padding:6px 8px 2px;font-size:12.5px;line-height:1.35}

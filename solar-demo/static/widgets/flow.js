@@ -1,4 +1,4 @@
-import { api, lastValue, num, esc, watt } from '../lib.js';
+import { api, lastValue, num, esc, watt } from '../lib.js?v=cb5c286a';
 
 // Energiefluss: Solar, Netz, Haus, Batterie, Auto als Knoten, dazwischen wandernde Wellenfronten (Breite, Dichte und Tempo = Leistung).
 // Auto-Leistung und Ladestand kommen aus dem Live-Status des Lademanagers. Solar, Haus, Netz und Batterie kommen aus eingespielten Serien

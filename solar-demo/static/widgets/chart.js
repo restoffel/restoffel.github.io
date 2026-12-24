@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, wattAxis } from '../lib.js';
+import { api, makeChart, baseOption, deepMerge, noData, wattAxis } from '../lib.js?v=cb5c286a';
 
 // Quellen:  laden:<feld> (Verlauf aus laden.db) | series:<name> (eingespielt) | forecast (Solarprognose; forecast:kalib = auf die Messung skaliert) | pvmess (gemessene PV-Leistung aus der Vorberechnung) | csv:<name>:<spalte> | sql:<name>:<spalte> (erste Spalte = Zeit)
 async function load(srcs, hours, ahead){

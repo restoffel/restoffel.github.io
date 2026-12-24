@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js';
-import { sysShell } from '../syslib.js';
+import { api, esc, toast } from '../lib.js?v=cb5c286a';
+import { sysShell } from '../syslib.js?v=cb5c286a';
 
 export default {
   id: 'console', title: 'Konsole', description: 'Befehle auf dem Rechner ausführen (Fernsteuerung, kein Terminal)', w: 12, h: 10,

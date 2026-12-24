@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, num } from '../lib.js';
+import { api, makeChart, baseOption, deepMerge, noData, num } from '../lib.js?v=cb5c286a';
 
 // Solar-Ertrag je Tag / Woche / Monat / Jahr aus der Vorberechnung (Dienst ertrag_vb). Sichtbarer Bereich je Einheit laenger
 // (Tag: 4 Monate, Woche: 2 Jahre, Monat: 3 Jahre, Jahr: alle), ueber alle Daten verschiebbar und zoombar; Summe des sichtbaren Bereichs darunter.
