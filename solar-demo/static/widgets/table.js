@@ -1,4 +1,4 @@
-import { api, esc } from '../lib.js?v=cb5c286a';
+import { api, esc } from '../lib.js?v=9e712aa5';
 
 export default {
   id: 'table', title: 'Tabelle', description: 'Ereignisse, Sitzungen, Renault-Abfragen, Wirkungsgrad oder eine SQL-Quelle', w: 6, h: 4,

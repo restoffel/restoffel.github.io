@@ -1,6 +1,6 @@
 // Beispiel-Plugin. Jede Kachel ist ein ES-Modul mit einem Standardexport { render(el, ctx) }.
 // ctx: opts (Einstellungen), onStatus(fn) (Live-Status, gibt eine Abmeldefunktion zurueck), api.get/post, bus, echarts, command(cmd, daten), unlocked(), ask(frage), makeChart (aus lib.js)
-import { forecastPeak } from './helper.js?v=cb5c286a';
+import { forecastPeak } from './helper.js?v=9e712aa5';
 
 export default {
   render(el, ctx){

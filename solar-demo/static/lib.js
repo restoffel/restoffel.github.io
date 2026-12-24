@@ -1,4 +1,4 @@
-// Gemeinsame Hilfen fuer App und Kacheln (Plugins duerfen sie ebenfalls importieren: import {...} from './lib.js?v=cb5c286a')
+// Gemeinsame Hilfen fuer App und Kacheln (Plugins duerfen sie ebenfalls importieren: import {...} from './lib.js?v=9e712aa5')
 export class ApiError extends Error { constructor(status, msg){ super(msg || ('HTTP ' + status)); this.status = status; } }
 
 const listeners = {};

@@ -1,4 +1,4 @@
-import { api, dig, num, esc, lastValue, makeChart, baseOption, watt } from '../lib.js?v=cb5c286a';
+import { api, dig, num, esc, lastValue, makeChart, baseOption, watt } from '../lib.js?v=9e712aa5';
 
 // src: status:<pfad im Live-Status, z. B. controller.leistung_w> | series:<name> | laden:<feld> | http:<quelle>:<pfad>
 export default {

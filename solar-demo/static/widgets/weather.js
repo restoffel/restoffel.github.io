@@ -1,4 +1,4 @@
-import { api, makeChart, baseOption, deepMerge, noData, esc, wattAxis } from '../lib.js?v=cb5c286a';
+import { api, makeChart, baseOption, deepMerge, noData, esc, wattAxis } from '../lib.js?v=9e712aa5';
 
 // Spalten der Wettervorhersage-Datei (FORECAST_DIR) – jede Spalte per Knopf zu- und abschaltbar.
 const META = {

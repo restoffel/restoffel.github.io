@@ -1,4 +1,4 @@
-import { esc, num, toast } from '../lib.js?v=cb5c286a';
+import { esc, num, toast } from '../lib.js?v=9e712aa5';
 
 export default {
   id: 'controls', title: 'Steuerung', description: 'Auto / Jetzt laden / Stopp, Netz erlaubt, Box-Handbetrieb, Renault', w: 3, h: 4, defaults: { show_renault: true, show_soc_set: true },

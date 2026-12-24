@@ -1,5 +1,5 @@
-import { api, esc, toast } from '../lib.js?v=cb5c286a';
-import { sysShell, sysCall, fmtDur, showReportDialog } from '../syslib.js?v=cb5c286a';
+import { api, esc, toast } from '../lib.js?v=9e712aa5';
+import { sysShell, sysCall, fmtDur, showReportDialog } from '../syslib.js?v=9e712aa5';
 
 const ST = { ok: ['ok', 'erfolgreich'], failed: ['bad', 'fehlgeschlagen'], running: ['warn', 'läuft …'] };
 
@@ -66,11 +66,12 @@ export default {
           const commits = (s.commits || []).slice(0, 8).map(x => '<div style="font-size:12px">' + esc(x) + '</div>').join('');
           c.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><b>' + esc(p.title) + '</b> <span class="' + st[0] + '">' + esc(st[1]) + '</span>'
             + '<div class="muted" style="font-size:12px">' + esc(p.repo) + ' · Zweig ' + esc(p.branch_cfg || 'aktueller') + ' · Hook ' + esc(p.hook) + (p.hook_exists ? '' : ' <span class="bad">(fehlt im Repo!)</span>') + '</div></div>'
-            + '<div class="btns"><button class="btn active" data-run' + (s.status === 'running' || !p.hook_exists ? ' disabled' : '') + '>Deploy</button><button class="btn" data-log>Log</button></div></div>'
+            + '<div class="btns"><button class="btn active" data-run' + (s.status === 'running' || !p.hook_exists ? ' disabled' : '') + '>Deploy</button><button class="btn" data-rep title="Bericht an Claude senden, ohne zu deployen">Nur Bericht senden</button><button class="btn" data-log>Log</button></div></div>'
             + (steps ? '<div style="font-size:13px">' + steps + '</div>' : '')
             + (s.before || s.after ? '<div class="muted" style="font-size:12px">Commit: ' + esc((s.before || '–').slice(0, 8)) + ' → ' + esc((s.after || '–').slice(0, 8)) + (s.started ? ' · ' + new Date(s.started * 1000).toLocaleString('de-DE') : '') + (s.finished ? ' · Dauer ' + fmtDur(s.finished - s.started) : '') + '</div>' : '')
             + (s.error ? '<div class="bad" style="font-size:13px">' + esc(s.error) + '</div>' : '') + reportHtml(s) + commits;
           c.querySelector('[data-run]').onclick = () => run(p);
+          c.querySelector('[data-rep]').onclick = () => report(p);
           c.querySelector('[data-log]').onclick = () => { logProj = p.name; box.querySelector('[data-logd]').open = true; showLog(); };
           list.appendChild(c);
         });
