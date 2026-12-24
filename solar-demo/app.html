@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de" data-demo="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Home App (Live-Demo)</title>
+<style>
+:root{--bg:#101214;--card:#1a1d21;--line:#2a2f35;--tx:#e8eaed;--mut:#98a0a8;--ac:#f5a524;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:10px;max-width:900px;margin:auto}
+h1{font-size:19px;margin:4px 2px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.btn{background:#252a30;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 14px;font-size:15px;min-height:42px;cursor:pointer}
+.btn.on{background:var(--ac);color:#1b1300;border-color:var(--ac);font-weight:600}
+.btn.small{min-height:34px;padding:5px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:12px;color:var(--mut);flex:1 1 150px}
+input{width:100%;margin-top:3px;background:#101316;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:17px}
+.mut{color:var(--mut);font-size:13px}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.tw{overflow:auto;max-height:50vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+th{position:sticky;top:0;background:#20252a;z-index:1}
+td:first-child,th:first-child{position:sticky;left:0;background:#1a1d21;text-align:left}
+th:first-child{background:#20252a;z-index:2}
+tr.pend td{background:rgba(245,165,36,.12)}
+.pe{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.ban{border:1px solid var(--ac);background:rgba(245,165,36,.10);border-radius:12px;padding:10px;margin:8px 0}
+a.btn{text-decoration:none;display:inline-block;line-height:1.7}
+.chip{border-radius:999px;padding:3px 10px;font-size:12px;background:#252a30;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="sim/demo.css">
+<script src="../karte/weltkarte-kern.js"></script>
+<script src="sim/englisch.js"></script>
+<script src="sim/sprache.js"></script>
+<script src="sim/planer.js"></script>
+<script src="sim/zaehler.js"></script>
+<script src="sim/welt.js"></script>
+<script src="sim/sim.js"></script>
+</head>
+<body>
+<div class="top">
+  <h1>Zähler offline</h1><span class="sp"></span>
+  <a id="dash" class="btn small" href="#" hidden>Dashboard ↗</a>
+  <span id="st" class="chip">…</span>
+  <button class="btn small" id="bs">Abgleichen</button>
+  <button class="btn small" id="bg">⚙</button>
+</div>
+<p class="mut" style="margin:2px">Ablesungen werden auf diesem Handy gespeichert und mit dem Laptop abgeglichen, sobald er erreichbar ist (WireGuard an).</p>
+
+<div class="ban" id="ban" hidden>
+  <b id="bant">Diese Seite läuft als Datei.</b>
+  <div class="mut" id="banm" style="margin:4px 0 8px">Besser als Handy-Server-Version (stabiler Speicher): Termux starten, dann hier weiter. Ein Webseite darf Termux nur öffnen, nicht heimlich Befehle ausführen.</div>
+  <div class="row"><a class="btn on" id="banlocal" href="http://localhost:8788/" hidden>Handy-Server-Version öffnen</a><a class="btn" id="bantermux" href="intent:#Intent;package=com.termux;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end">Termux starten</a><button class="btn small" id="banx">Hinweis ausblenden</button></div>
+</div>
+
+<div class="card" id="set" hidden>
+  <b>Verbindung zum Laptop</b>
+  <div class="row"><label style="flex:2 1 220px">Einrichtungscode (Dashboard, Zähler, „🔑 Einrichtungscode“)<input id="cd" placeholder="ZO1:…" autocomplete="off" autocapitalize="off"></label><button class="btn on" id="cdb" style="align-self:end">Code übernehmen</button></div>
+  <details style="margin-top:8px"><summary class="mut" style="cursor:pointer">Oder Adresse und Schlüssel von Hand</summary>
+  <div class="row"><label>Adresse des Dashboards<input id="u" placeholder="http://192.168.x.x:8765" autocapitalize="off" autocomplete="off"></label>
+  <label>Schlüssel (DASH_ZSYNC_TOKEN)<input id="k" type="password" autocomplete="off"></label></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="sv">Speichern und testen</button></div></details>
+  <div class="row" style="margin-top:8px"><button class="btn small" id="csvb">CSV der Ansicht kopieren</button></div>
+  <div id="sm" class="mut" style="margin-top:6px"></div>
+</div>
+
+<div class="row" id="tabs"></div>
+<div class="card" id="entry"></div>
+<div class="card" id="pend" hidden></div>
+<div class="tw" id="tw"></div>
+<div id="fc" class="mut" style="margin:6px 2px"></div>
+<div class="card" id="sat" hidden>
+  <div class="row" style="margin-bottom:8px"><button class="btn on" data-s="europe|visible">Europa sichtbar</button><button class="btn" data-s="europe|infrared">Europa Infrarot</button><button class="btn" data-s="global|infrared">Welt Infrarot</button></div>
+  <a id="sata" target="_blank" rel="noopener noreferrer"><img id="satimg" alt="Satellitenbild" style="max-width:100%"></a>
+  <div id="satm" class="mut" style="margin-top:4px"></div>
+  <div class="row" style="margin-top:6px"><a class="btn" id="satd" download="satellit.png" target="_blank" rel="noopener noreferrer">Bild speichern / groß öffnen</a><a class="btn" href="https://www.met.no/en/weather-and-climate/satellite-images" target="_blank" rel="noopener noreferrer">MET Norway ↗</a></div>
+  <div class="mut" style="margin-top:4px">Quelle MET Norway / EUMETSAT, braucht Internet.</div>
+</div>
+
+<script>
+window.ZO_CONF={url:new URL('.',location.href).href.replace(/\/$/,''),token:'demo'};
+(function(){
+'use strict';
+var KINDS=[['strom','Strom'],['gas','Gas'],['wasser','Wasser']];
+var FORMS={
+ strom:{stand:{t:'Ablesung',f:[['bezug_kwh','Zählerstand Bezug','kWh'],['einspeisung_kwh','Zählerstand Einspeisung','kWh']]},hinweis:{t:'Notiz',f:[]}},
+ gas:{stand:{t:'Betriebsstunden',f:[['betriebsstunden','Betriebsstunden','h'],['stand_prozent','Füllstand (nur wenn abgelesen)','%']]},tanken:{t:'Auftanken',f:[['betriebsstunden','Betriebsstunden','h'],['stand_vor_prozent','Füllstand vorher','%'],['stand_prozent','Füllstand nachher','%']]},hinweis:{t:'Notiz',f:[]}},
+ wasser:{stand:{t:'Ablesung',f:[['stand_m3','Zählerstand','m³']]},hinweis:{t:'Notiz',f:[]}}};
+var S={url:'',token:'',state:null,pending:[],last:0,kind:'strom',typ:'stand',busy:false,online:null};
+var KEY='zaehler_offline_v1';
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){for(var k in x)S[k]=x[k]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({url:S.url,token:S.token,state:S.state,pending:S.pending,last:S.last,kind:S.kind}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function p2(n){return ('0'+n).slice(-2)}
+function nowStr(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function uid(){var a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function num(v){if(v==null)return null;var s=String(v).trim().replace(',','.');if(s==='')return null;var x=Number(s);return isFinite(x)?x:null}
+function fmtT(s){var m=/^(\d{4})-(\d\d)-(\d\d)(?: (\d\d):(\d\d))?/.exec(s||'');if(!m)return esc(s);return m[3]+'.'+m[2]+'.'+m[1].slice(2)+(m[4]&&(m[4]!=='00'||m[5]!=='00')?' '+m[4]+':'+m[5]:'')}
+function fmtV(v,c){if(v==null||v==='')return '';if(typeof v==='number')return v.toLocaleString('de-DE',{minimumFractionDigits:c.dec||0,maximumFractionDigits:c.dec||0});return esc(v)}
+
+// ---------- Anzeige
+function status(){var n=S.pending.length,t=S.last?('Abgleich '+new Date(S.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'noch nie abgeglichen';
+ var el=$('st');el.textContent=(n?n+' offen · ':'')+(S.online===false?'Laptop nicht erreichbar · ':'')+t;el.className='chip '+(n?'bad':S.online===false?'':'ok')}
+function tabs(){var h='';KINDS.forEach(function(k){h+='<button class="btn'+(k[0]===S.kind?' on':'')+'" data-k="'+k[0]+'">'+k[1]+'</button>'});h+='<button class="btn'+(S.kind==='sat'?' on':'')+'" data-k="sat">🛰 Satellit</button>';$('tabs').innerHTML=h;
+ Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){S.kind=b.getAttribute('data-k');S.typ='stand';save();draw();if(S.kind!=='sat')entry()}})}
+function lastRow(kind){var st=S.state&&S.state.kinds&&S.state.kinds[kind];if(!st||!st.rows)return null;for(var i=st.rows.length-1;i>=0;i--){if(st.rows[i].art&&/Ablesung|Stand|Betr|Zählerwechsel|Tanken/i.test(st.rows[i].art))return st.rows[i]}return st.rows[st.rows.length-1]||null}
+function entry(){if(S.kind==='sat')return;var F=FORMS[S.kind],f=F[S.typ]||F.stand,box=$('entry');
+ var h='<div class="row" style="align-items:center"><b>'+esc(f.t)+'</b><span class="sp"></span>';
+ Object.keys(F).forEach(function(t){h+='<button class="btn small'+(t===S.typ?' on':'')+'" data-t="'+t+'">'+esc(F[t].t)+'</button>'});
+ h+='</div><div class="row" style="margin-top:8px">';
+ f.f.forEach(function(x){h+='<label>'+esc(x[1])+' ('+esc(x[2])+')<input data-f="'+x[0]+'" inputmode="decimal" autocomplete="off"></label>'});
+ h+='<label style="flex:2 1 200px">Notiz (optional)<input data-f="notiz" maxlength="300" autocomplete="off"></label>';
+ h+='<label>Zeitpunkt<input data-f="zeit" type="datetime-local"></label></div>';
+ h+='<div class="row" style="margin-top:10px"><button class="btn on" id="add">Eintragen (auf dem Handy speichern)</button></div><div id="err" class="bad" style="margin-top:6px;font-size:14px"></div>';
+ box.innerHTML=h;
+ var zi=box.querySelector('[data-f="zeit"]');zi.value=nowStr().replace(' ','T');
+ Array.prototype.forEach.call(box.querySelectorAll('[data-t]'),function(b){b.onclick=function(){S.typ=b.getAttribute('data-t');entry()}});
+ $('add').onclick=function(){
+  var body={id:uid(),kind:S.kind,typ:S.typ,zeit:(zi.value||nowStr().replace(' ','T')).replace('T',' ').slice(0,16)},err=$('err');err.textContent='';
+  Array.prototype.forEach.call(box.querySelectorAll('input[data-f]'),function(i){if(i.getAttribute('data-f')!=='zeit'&&i.value.trim()!=='')body[i.getAttribute('data-f')]=i.value.trim()});
+  if(S.typ==='hinweis'&&!body.notiz){err.textContent='Notiz fehlt';return}
+  for(var j=0;j<f.f.length;j++){var key=f.f[j][0];var optional=(key==='einspeisung_kwh'||key==='stand_prozent'||key==='stand_vor_prozent');
+   if(body[key]!=null&&num(body[key])==null){err.textContent=f.f[j][1]+': keine Zahl';return}
+   if(!optional&&S.typ!=='hinweis'&&body[key]==null){err.textContent=f.f[j][1]+' fehlt';return}}
+  var lr=lastRow(S.kind),c0=S.kind==='strom'?'bezug_kwh':S.kind==='gas'?'betriebsstunden':'stand_m3';
+  if(lr&&lr[c0]!=null&&body[c0]!=null&&num(body[c0])<lr[c0]&&!confirm('Der Stand ist kleiner als beim letzten bekannten Eintrag ('+lr[c0]+'). Trotzdem speichern?'))return;
+  if(lr&&lr[c0]!=null&&body[c0]!=null&&num(body[c0])<lr[c0])body.force=true;
+  S.pending.push(body);save();entry();draw();sync()}}
+function pend(){if(S.kind==='sat')return;var box=$('pend'),list=S.pending.filter(function(p){return p.kind===S.kind});
+ if(!list.length){box.hidden=true;return}box.hidden=false;
+ var h='<b>Noch nicht im Laptop</b>';
+ list.forEach(function(p){var main=['bezug_kwh','einspeisung_kwh','betriebsstunden','stand_prozent','stand_vor_prozent','stand_m3'].filter(function(k){return p[k]!=null}).map(function(k){return k.replace(/_/g,' ')+' '+esc(p[k])}).join(', ');
+  h+='<div class="pe"><div>'+fmtT(p.zeit)+' · '+esc(p.typ)+' · '+main+(p.notiz?' · '+esc(p.notiz):'')+(p.meldung?'<div class="bad" style="font-size:13px">'+esc(p.meldung)+'</div>':'')+'</div><span>';
+  if(p.status==='rueckfrage')h+='<button class="btn small" data-f="'+p.id+'">Trotzdem</button> ';
+  h+='<button class="btn small" data-x="'+p.id+'">✕</button></span></div>'});
+ box.innerHTML=h;
+ Array.prototype.forEach.call(box.querySelectorAll('[data-x]'),function(b){b.onclick=function(){var id=b.getAttribute('data-x');S.pending=S.pending.filter(function(p){return p.id!==id});save();draw()}});
+ Array.prototype.forEach.call(box.querySelectorAll('[data-f]'),function(b){b.onclick=function(){var id=b.getAttribute('data-f');S.pending.forEach(function(p){if(p.id===id){p.force=true;p.status='';p.meldung=''}});save();draw();sync()}})}
+function table(){if(S.kind==='sat')return;var st=S.state&&S.state.kinds&&S.state.kinds[S.kind],tw=$('tw');
+ if(!st||st.error||!st.rows){tw.innerHTML='<p class="mut" style="padding:10px">'+(st&&st.error?esc(st.error):'Noch keine Daten vom Laptop. Unter ⚙ Adresse und Schlüssel eintragen und abgleichen.')+'</p>';$('fc').textContent='';return}
+ var rows=st.rows.slice(-40),cols=(st.columns||[]).filter(function(c){return c.k==='zeit'||c.k==='art'||rows.some(function(r){return r[c.k]!=null&&r[c.k]!==''&&c.k!=='notiz'})});
+ var h='<table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.label)+'</th>'}).join('')+'</tr></thead><tbody>';
+ rows.forEach(function(r){h+='<tr>'+cols.map(function(c){return c.k==='zeit'?'<td>'+fmtT(r.zeit)+'</td>':'<td>'+fmtV(r[c.k],c)+'</td>'}).join('')+'</tr>'});
+ S.pending.filter(function(p){return p.kind===S.kind}).forEach(function(p){h+='<tr class="pend">'+cols.map(function(c,i){return i===0?'<td>⏳ '+fmtT(p.zeit)+'</td>':c.k==='art'?'<td>'+esc(p.typ)+' (offen)</td>':'<td>'+(p[c.k]!=null?esc(p[c.k]):'')+'</td>'}).join('')+'</tr>'});
+ tw.innerHTML=h+'</tbody></table>';tw.scrollTop=tw.scrollHeight;
+ var fc=st.forecast;$('fc').textContent=fc?'Prognose beim letzten Abgleich: '+['bezug','einspeisung','betr','stand'].filter(function(k){return fc[k]!=null}).map(function(k){return k+' '+Number(fc[k]).toLocaleString('de-DE',{maximumFractionDigits:1})}).join(', '):''}
+function draw(){status();tabs();dashLink();var s=S.kind==='sat';['entry','pend','tw','fc'].forEach(function(i){$(i).style.display=s?'none':''});$('sat').hidden=!s;if(s){satShow();return}pend();table()}
+
+// ---------- Abgleich
+function call(path,method,body){var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);
+ return fetch(S.url.replace(/\/+$/,'')+path,{method:method,headers:Object.assign({'X-Token':S.token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,signal:c.signal})
+  .then(function(r){clearTimeout(t);return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||('HTTP '+r.status));return j})},function(e){clearTimeout(t);throw e})}
+function sync(){if(S.busy||!S.url||!S.token)return Promise.resolve(false);S.busy=true;
+ var kinds=KINDS.map(function(k){return k[0]}),chain=Promise.resolve();
+ kinds.forEach(function(k){chain=chain.then(function(){var list=S.pending.filter(function(p){return p.kind===k&&p.status!=='abgelehnt'&&p.status!=='rueckfrage'});if(!list.length)return;
+  return call('/api/zsync/add','POST',{kind:k,entries:list}).then(function(r){(r.results||[]).forEach(function(x){
+   if(x.status==='ok'||x.status==='doppelt')S.pending=S.pending.filter(function(p){return p.id!==x.id});
+   else S.pending.forEach(function(p){if(p.id===x.id){p.status=x.status;p.meldung=x.meldung||''}})})})})});
+ return chain.then(function(){return call('/api/zsync/state','GET')}).then(function(st){S.state=st;S.last=Date.now();S.online=true;S.busy=false;save();draw();return true})
+  .catch(function(e){S.busy=false;S.online=false;save();status();$('sm').textContent='Abgleich fehlgeschlagen: '+(e&&e.message||e);return false})}
+
+// ---------- Verbindung zur Handy-Server-Version (Termux, nur wenn die Seite als Datei geoeffnet wurde)
+function probeLocal(){var c=new AbortController(),t=setTimeout(function(){c.abort()},1500);
+ return fetch('http://localhost:8788/',{mode:'no-cors',signal:c.signal}).then(function(){clearTimeout(t);return true},function(){clearTimeout(t);return false})}
+function banner(){if(location.protocol!=='file:'||location.href.indexOf('file:///android_asset')===0||localStorage.getItem('zo_ban_off')==='1')return;$('ban').hidden=false;
+ var n=0;function poll(){probeLocal().then(function(ok){if(ok){$('banlocal').hidden=false;$('bantermux').hidden=true;$('bant').textContent='Handy-Server läuft.'}else if(++n<200)setTimeout(poll,3000)})}poll();
+ $('banx').onclick=function(){try{localStorage.setItem('zo_ban_off','1')}catch(e){}$('ban').hidden=true}}
+function dashLink(){var a=$('dash');if(!S.url){a.hidden=true;return}a.hidden=false;a.href=S.url.replace(/\/+$/,'')+'/';a.style.borderColor=S.online?'var(--ok)':'var(--line)';a.title=S.online?'Dashboard (erreichbar)':'Dashboard (Laptop gerade nicht erreichbar)'}
+
+// ---------- Einstellungen
+$('bg').onclick=function(){var s=$('set');s.hidden=!s.hidden;$('u').value=S.url;$('k').value=S.token};
+$('sv').onclick=function(){S.url=$('u').value.trim();S.token=$('k').value.trim();save();$('sm').textContent='Teste …';sync().then(function(ok){$('sm').textContent=ok?'Verbunden, Daten geholt.':$('sm').textContent})};
+$('cdb').onclick=function(){var v=$('cd').value.trim();try{if(v.indexOf('ZO1:')!==0)throw 0;var o=JSON.parse(atob(v.slice(4).replace(/-/g,'+').replace(/_/g,'/')));if(!o.url||!o.token)throw 0;S.url=o.url;S.token=o.token;save();$('u').value=S.url;$('k').value=S.token;$('cd').value='';$('sm').textContent='Code übernommen, gleiche ab …';sync().then(function(ok){if(ok){$('sm').textContent='Verbunden, Daten geholt.';$('set').hidden=true}})}catch(e){$('sm').textContent='Der Code ist ungültig.'}};
+var SAT='europe|visible';
+function satShow(){var p=SAT.split('|'),u='https://api.met.no/weatherapi/geosatellite/1.4/?area='+p[0]+'&type='+p[1],im=$('satimg');$('satm').textContent='Lädt …';im.onload=function(){$('satm').textContent=''};im.onerror=function(){$('satm').textContent='Kein Bild: MET Norway oder Internet nicht erreichbar.'};im.src=u;$('sata').href=u;$('satd').href=u}
+Array.prototype.forEach.call($('sat').querySelectorAll('[data-s]'),function(b){b.onclick=function(){SAT=b.getAttribute('data-s');Array.prototype.forEach.call($('sat').querySelectorAll('[data-s]'),function(x){x.className='btn'+(x===b?' on':'')});satShow()}});
+$('bs').onclick=function(){$('sm').textContent='';sync().then(function(ok){if(!ok&&(!S.url||!S.token)){$('set').hidden=false}})};
+$('csvb').onclick=function(){var st=S.state&&S.state.kinds&&S.state.kinds[S.kind];if(!st||!st.csv){$('sm').textContent='Keine CSV im Speicher';return}
+ try{navigator.clipboard.writeText(st.csv).then(function(){$('sm').textContent='CSV von '+S.kind+' kopiert'},function(){$('sm').textContent='Kopieren nicht erlaubt'})}catch(e){$('sm').textContent='Kopieren nicht erlaubt'}};
+window.addEventListener('online',function(){sync()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+load();
+if(window.ZO_CONF&&window.ZO_CONF.url&&window.ZO_CONF.token){S.url=window.ZO_CONF.url;S.token=window.ZO_CONF.token;save()}   // aus dem Dashboard heruntergeladene Datei: Adresse und Schluessel sind schon drin
+draw();entry();
+if(!S.url||!S.token)$('set').hidden=false;
+banner();
+sync();setInterval(function(){if(!document.hidden)sync()},60000);
+})();
+</script>
+</body>
+</html>

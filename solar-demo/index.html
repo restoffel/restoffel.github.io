@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de" data-demo="dash">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laden &amp; Solar (Live-Demo)</title>
+<meta name="theme-color" content="#121715">
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/icon-192.png">
+<link rel="stylesheet" href="static/vendor/gridstack.min.css">
+<link rel="stylesheet" href="static/style.css">
+<script src="static/theme-init.js"></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="sim/demo.css">
+<script src="../karte/weltkarte-kern.js"></script>
+<script src="sim/englisch.js"></script>
+<script src="sim/sprache.js"></script>
+<script src="sim/planer.js"></script>
+<script src="sim/zaehler.js"></script>
+<script src="sim/welt.js"></script>
+<script src="sim/sim.js"></script>
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><img src="static/icon.svg" alt="" width="24" height="24"><span id="title">Laden &amp; Solar</span><i id="dot" class="dot" title="Verbindung"></i></div>
+  <div class="spacer"></div>
+  <button id="btn-add" class="tb edit-only" hidden>＋ Kachel</button>
+  <button id="btn-edit" class="tb" title="Layout bearbeiten">✎ <span class="hide-s">Bearbeiten</span></button>
+  <button id="btn-lock" class="tb" title="Befehle freigeben (PIN)">🔒</button>
+  <button id="btn-menu" class="tb" title="Menü">☰</button>
+</header>
+<nav id="tabs"></nav>
+<main><div id="grid" class="grid-stack"></div><p id="empty" hidden>Keine Kacheln. „Bearbeiten“ → „＋ Kachel“.</p></main>
+<div id="toast" role="status"></div>
+
+<dialog id="dlg"><form method="dialog" id="dlg-form"><h2 id="dlg-title"></h2><div id="dlg-body"></div><div class="dlg-actions" id="dlg-actions"></div></form></dialog>
+
+<div id="login" hidden>
+  <form id="login-form" autocomplete="on">
+    <img src="static/icon.svg" alt="" width="64" height="64">
+    <h1 id="login-title">Anmelden</h1>
+    <input type="text" name="username" autocomplete="username" value="dashboard" hidden>
+    <input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Passwort" required>
+    <label class="chk"><input id="remember" type="checkbox" checked> Auf diesem Gerät angemeldet bleiben</label>
+    <button type="submit" class="primary">Anmelden</button>
+    <p id="login-err" class="err"></p>
+  </form>
+</div>
+
+<script src="static/vendor/echarts.min.js"></script>
+<script src="static/vendor/gridstack-all.js"></script>
+<script src="static/vendor/marked.umd.js"></script>
+<script src="static/vendor/purify.min.js"></script>
+<script type="module" src="static/app.js"></script>
+</body>
+</html>

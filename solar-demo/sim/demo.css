@@ -1,0 +1,18 @@
+#demoleiste { display: flex; align-items: center; gap: 4px; padding: 4px 8px; background: #0f0f23; color: #dfe8f5; font: 13px/1.3 system-ui, "Segoe UI", sans-serif; overflow-x: auto; white-space: nowrap; scrollbar-width: none; position: relative; z-index: 60; }
+#demoleiste::-webkit-scrollbar { display: none; }
+#demoleiste > *, #demoleiste .dl-rest > * { flex: none; }
+#demoleiste b { margin: 0 6px 0 2px; color: #ffc14d; font-weight: 600; }
+#demoleiste a, #demoleiste button { color: #dfe8f5; background: none; border: 1px solid rgba(124, 188, 255, .35); border-radius: 7px; padding: 6px 9px; min-height: 32px; min-width: 32px; display: inline-flex; align-items: center; justify-content: center; font: inherit; text-decoration: none; cursor: pointer; }
+#demoleiste .an { background: #4da6ff; border-color: #4da6ff; color: #0f0f23; font-weight: 600; }
+#demoleiste a:focus-visible, #demoleiste button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+#demoleiste .dl-rest { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; padding-left: 8px; }
+#demoleiste small { color: #9ab; margin-left: 6px; font-size: 12px; }
+#demoaus { background: #7a4a12; color: #fff; padding: 8px 12px; font: 14px/1.4 system-ui, sans-serif; }
+#demoaus[hidden] { display: none; }
+#demoaus button { margin-left: 6px; border: 0; border-radius: 6px; padding: 7px 12px; font: inherit; font-weight: 600; background: #fff; color: #222; cursor: pointer; }
+/* Platz für die Demo-Leiste: Kopfzeile und Reiter der Oberfläche rutschen darunter */
+html[data-demo] #demoleiste { position: sticky; top: 0; height: 42px; box-sizing: border-box; }
+html[data-demo] #bar { top: 42px; }
+@media (min-width: 900px) { html[data-demo] #tabs { top: 91px; } }
+html[data-demo=app] #demoleiste { margin: -10px -10px 10px; }
+html[data-demo=app] body { max-width: 900px; }
